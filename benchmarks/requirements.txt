@@ -1,0 +1,4 @@
+-r ../requirements.txt
+# ETH3D camera conversion and ScanNet++ reference meshes
+pycolmap==4.2.1
+plyfile>=1.0
