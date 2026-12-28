@@ -1,4 +1,4 @@
-# Pose benchmarks
+# Reproduce the measurements
 
 [Per-scene results](results/README.md) · [Raw timings](results/timings.csv) · [Geometry](results/geometry.csv)
 
@@ -6,7 +6,15 @@
 
 *Top, ETH3D Facade and Statue. Bottom, Tanks and Temples Lighthouse and Horse. Colors on the camera path follow filename order. Only registered views are shown.*
 
-Run all commands from the repository root after building SpanSfM. Install evaluation dependencies with `python -m pip install -r benchmarks/requirements.txt`. Supply undistorted photos and known pinhole intrinsics. The solver gets only `<scene>/images/` and `<scene>/input.json`. Reference poses live in a separate `gt/` directory and are loaded only for scoring.
+Run all commands from the repository root after [building SpanSfM](../docs/guide.md#build). Install evaluation dependencies with `python -m pip install -r benchmarks/requirements.txt`. Supply undistorted photos and known pinhole intrinsics. The solver gets only `<scene>/images/` and `<scene>/input.json`. Reference poses live in a separate `gt/` directory and are loaded only for scoring.
+
+## Choose an experiment
+
+| Question | Inputs | Output |
+|---|---|---|
+| Does depth fusion improve coverage at a fixed point budget? | Five [ScanNet++ DSLR](#scannet-dslr) scenes with laser meshes | F1, precision, recall and both directions of point distance |
+| How often does a reconstruction register every view? | Nine Mip-NeRF 360 scenes from [the 13-scene set](#thirteen-photo-sequences), [ETH3D](#eth3d-dslr) and [Tanks and Temples](#tanks-and-temples) | Camera counts, relative pose AUC and elapsed time |
+| How much changes when every eighth photo is withheld? | [Thirteen scenes](#thirteen-photo-sequences), all images and training subset | Two pose tables with identical scene names |
 
 ## Thirteen photo sequences
 
@@ -81,7 +89,7 @@ python -m spansfm data/eth-ready runs/eth3d --batch --warmup --runs 3
 python benchmarks/evaluate.py data/eth-ready runs/eth3d --csv runs/eth3d.csv
 ```
 
-## Tanks and Temples · 21 sequences
+## Tanks and Temples
 
 Use the [NerfBaselines half-resolution release](https://huggingface.co/datasets/nerfbaselines/nerfbaselines-data/tree/main/tanksandtemples) with undistorted cameras. The 21 archives total about 4.16 GB. Keep each scene's `sparse/{images.bin,cameras.bin}` and `images_2/` folders together. We checked the SHA-256 hashes of all 42 camera and pose files against [FastMap's references](https://huggingface.co/datasets/whc/fastmap_sfm/tree/d8253c18abfd0fd73d95ec089d3f7ecdb0df2bf7/ground_truths). All matched.
 
@@ -111,10 +119,26 @@ python benchmarks/evaluate.py data/tnt-ready runs/tnt --csv runs/tnt.csv
 | `tnt_intrmdt_` | Family, Francis, Horse, Lighthouse, M60, Panther, Playground, Train | 2,149 |
 | `tnt_advn_` | Auditorium, Ballroom, Courtroom, Museum, Palace, Temple | 2,027 |
 
-## Rebuild the tables
+## Rebuild the tables and figures
 
 With all five pose CSVs and `runs/geometry.csv` in place, verify each selected run against its timing records and write `runs/timings.csv` alongside the report.
 
 ```bash
 python benchmarks/report.py runs --collect runs > runs/README.md
 ```
+
+The [published tables](results/README.md) and coverage chart can also be regenerated from the small CSVs alone.
+
+```bash
+python benchmarks/report.py > measurements.md
+python benchmarks/coverage_plot.py benchmarks/results/geometry.csv docs/images/coverage.svg
+```
+
+To render the cover, the example clouds and the offline inspector from your reconstructed models, use
+
+```bash
+python tools/render.py runs/views docs/images --inspector runs/inspector.html
+python tools/render.py runs docs/images --gallery
+```
+
+The figure scripts render RGB and geometric evidence from the measured point clouds. The cover uses three bands of one Garden view. The inspector opens with a tighter spatial crop and allows the outer points to be revealed. The numbers always refer to the original reconstruction.

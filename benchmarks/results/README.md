@@ -1,133 +1,193 @@
-# Measured reconstructions
+# SpanSfM measurements
 
-[Setup and metric definitions](../README.md) · [Three measured runs per scene](timings.csv)
+[Point coverage](#point-coverage) · [Pose robustness](#pose-robustness) · [Latency](#latency) · [Scene details](#scene-details) · [Reproduce](../README.md)
 
-Each row uses one run for poses, points and timing. Registration counts cameras. All other summary columns are arithmetic means over scenes. AUC is in percent and time is in seconds. Extraction includes JPEG input. Solve includes refinement and cloud fusion.
+## Point coverage
 
-## Pose suite · 55 scenes
+Across the five ScanNet++ DSLR development scenes, sparse tracks scored **53.66%** mean F1 at 5 cm. Sampling the fused cloud at the same point count gave **63.34%** (+9.68 percentage points). The full cloud scored **72.24%**.
 
-The nine Mip-NeRF 360 sequences also appear in the all-views table. Train and Truck use the calibrated half-resolution release here. The 13-scene tables below use the 3DGS archive. Each suite is evaluated separately.
+Each scene uses one alignment fitted to camera centres. The full cloud contains tracks and depth points. For the matched count, we average eight uniform draws from the full cloud, each the size of the sparse set.
 
-| Scene | Cameras | Points | AUC 1° | 3° | 5° | 10° | Extract | Match | Solve | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Mip-NeRF 360 | 1,935/1,940 | 126,745 | 88.60 | 94.84 | 96.40 | 97.70 | 0.669 | 0.095 | 1.405 | 2.168 |
-| ETH3D | 796/898 | 17,769 | 52.80 | 60.75 | 62.91 | 64.99 | 0.307 | 0.031 | 0.688 | 1.026 |
-| Tanks and Temples | 7,442/7,467 | 95,270 | 78.34 | 86.91 | 88.83 | 90.44 | 0.630 | 0.156 | 1.899 | 2.685 |
-| **All 55** | 10,173/10,305 | 65,193 | 68.41 | 76.32 | 78.29 | 80.06 | 0.490 | 0.089 | 1.268 | 1.847 |
+| Point set | Mean points | Point → mesh | Mesh → point | Precision | Recall |
+|---|---:|---:|---:|---:|---:|
+| Sparse tracks | 34,016 | 4.60 cm | 13.51 cm | 87.45% | 39.04% |
+| Matched count | 34,016 | 2.85 cm | 10.49 cm | 90.96% | 48.99% |
+| Full cloud | 135,001 | 2.86 cm | 8.03 cm | 90.97% | 60.06% |
 
-## [All views · 13 scenes](views.csv)
+Chamfer distance (CD, cm) sums the two mean nearest-neighbour distances to and from laser mesh vertices. Precision, recall and F1 use a 5 cm threshold. [Geometry CSV](geometry.csv)
 
-| Scene | Cameras | Points | AUC 1° | 3° | 5° | 10° | Extract | Match | Solve | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| bicycle | 194/194 | 81,079 | 91.96 | 97.25 | 98.34 | 99.17 | 0.595 | 0.084 | 1.118 | 1.797 |
-| bonsai | 292/292 | 193,827 | 90.07 | 96.69 | 98.01 | 99.01 | 0.654 | 0.110 | 1.644 | 2.408 |
-| counter | 240/240 | 119,570 | 96.46 | 98.82 | 99.29 | 99.65 | 0.460 | 0.085 | 1.247 | 1.792 |
-| drjohnson | 262/263 | 39,270 | 72.94 | 88.73 | 92.26 | 94.97 | 0.783 | 0.118 | 1.412 | 2.314 |
-| flowers | 173/173 | 70,993 | 87.95 | 95.94 | 97.56 | 98.78 | 0.640 | 0.082 | 1.219 | 1.940 |
-| garden | 185/185 | 277,212 | 97.45 | 99.15 | 99.49 | 99.75 | 0.595 | 0.087 | 1.495 | 2.177 |
-| kitchen | 279/279 | 140,105 | 92.48 | 97.49 | 98.50 | 99.25 | 0.948 | 0.130 | 1.874 | 2.952 |
-| playroom | 225/225 | 22,544 | 75.25 | 90.29 | 93.96 | 96.91 | 0.635 | 0.076 | 1.254 | 1.965 |
-| room | 311/311 | 147,197 | 91.79 | 97.24 | 98.35 | 99.17 | 0.999 | 0.140 | 1.832 | 2.971 |
-| stump | 121/125 | 47,958 | 87.37 | 90.90 | 91.77 | 92.60 | 0.637 | 0.063 | 1.102 | 1.802 |
-| train | 301/301 | 99,859 | 90.68 | 96.77 | 98.04 | 99.01 | 0.415 | 0.121 | 1.626 | 2.162 |
-| treehill | 140/141 | 62,767 | 61.89 | 80.07 | 86.26 | 91.93 | 0.489 | 0.072 | 1.110 | 1.671 |
-| truck | 251/251 | 85,627 | 95.39 | 98.46 | 99.07 | 99.54 | 0.423 | 0.088 | 1.478 | 1.989 |
-| **Overall** | 2,974/2,980 | 106,770 | 87.05 | 94.45 | 96.22 | 97.67 | 0.636 | 0.097 | 1.416 | 2.149 |
+| Scene | Sparse F1 | Matched F1 | Full F1 | Sparse CD | Matched CD | Full CD |
+|---|---:|---:|---:|---:|---:|---:|
+| `00777c41d4` | 38.88% | 51.46% | 68.06% | 31.86 | 16.39 | 12.47 |
+| `00a231a370` | 55.54% | 64.77% | 69.00% | 18.32 | 15.89 | 13.99 |
+| `0f69aefe3d` | 64.55% | 73.24% | 79.82% | 11.17 | 9.65 | 7.69 |
+| `8c3169b088` | 52.78% | 54.53% | 64.71% | 13.82 | 12.64 | 10.24 |
+| `ff17657f71` | 56.55% | 72.71% | 79.62% | 15.43 | 12.15 | 10.03 |
+| **Mean** | 53.66% | 63.34% | 72.24% | 18.12 | 13.35 | 10.88 |
 
-## [Training split · 13 scenes](train-only.csv)
+## Pose robustness
 
-| Scene | Cameras | Points | AUC 1° | 3° | 5° | 10° | Extract | Match | Solve | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| bicycle | 169/169 | 66,329 | 91.45 | 97.09 | 98.25 | 99.13 | 0.404 | 0.062 | 0.795 | 1.261 |
-| bonsai | 255/255 | 176,460 | 90.41 | 96.80 | 98.08 | 99.04 | 0.558 | 0.093 | 1.435 | 2.086 |
-| counter | 210/210 | 110,075 | 96.60 | 98.87 | 99.32 | 99.66 | 0.494 | 0.081 | 1.313 | 1.888 |
-| drjohnson | 230/230 | 30,945 | 67.87 | 86.39 | 90.84 | 94.35 | 0.743 | 0.096 | 1.346 | 2.185 |
-| flowers | 149/151 | 62,293 | 87.81 | 94.13 | 95.41 | 96.39 | 0.516 | 0.065 | 1.577 | 2.158 |
-| garden | 161/161 | 255,928 | 96.51 | 98.84 | 99.30 | 99.65 | 0.493 | 0.068 | 1.438 | 1.999 |
-| kitchen | 244/244 | 132,528 | 92.91 | 97.64 | 98.58 | 99.29 | 0.714 | 0.098 | 1.446 | 2.259 |
-| playroom | 195/196 | 19,288 | 74.82 | 89.66 | 93.18 | 96.00 | 0.591 | 0.077 | 1.219 | 1.886 |
-| room | 272/272 | 137,359 | 90.15 | 96.69 | 98.02 | 99.01 | 0.871 | 0.206 | 1.604 | 2.681 |
-| stump | 102/109 | 33,113 | 81.06 | 84.96 | 85.92 | 86.71 | 0.566 | 0.051 | 1.029 | 1.646 |
-| train | 263/263 | 88,344 | 90.24 | 96.55 | 97.90 | 98.94 | 0.469 | 0.093 | 1.374 | 1.936 |
-| treehill | 121/123 | 53,191 | 55.13 | 74.50 | 81.33 | 87.90 | 0.491 | 0.054 | 1.062 | 1.607 |
-| truck | 219/219 | 77,589 | 94.93 | 98.30 | 98.98 | 99.49 | 0.290 | 0.063 | 1.282 | 1.635 |
-| **Overall** | 2,590/2,602 | 95,649 | 85.38 | 93.11 | 95.01 | 96.58 | 0.554 | 0.085 | 1.301 | 1.940 |
+All photos are undistorted and calibrated. For each pair, *e* is the larger of the rotation and translation-direction errors. AUC at *t* degrees is the mean of `max(0, 1 − e/t)` as a percentage. Missing cameras score zero on every affected pair. We average scenes equally and pool camera counts.
 
-## [ETH3D · 25 scenes](eth3d.csv)
+| Dataset | Complete scenes | Cameras | AUC 1° | 3° | 5° | 10° |
+|---|---:|---:|---:|---:|---:|---:|
+| Mip-NeRF 360 | 7/9 | 1,935/1,940 | 88.60 | 94.84 | 96.40 | 97.70 |
+| ETH3D DSLR | 10/25 | 796/898 | 52.80 | 60.75 | 62.91 | 64.99 |
+| Tanks and Temples | 19/21 | 7,442/7,467 | 78.34 | 86.91 | 88.83 | 90.44 |
+| **All 55 scenes** | 36/55 | 10,173/10,305 | 68.41 | 76.32 | 78.29 | 80.06 |
+| 13 scenes · all views | 10/13 | 2,974/2,980 | 87.05 | 94.45 | 96.22 | 97.67 |
+| 13 scenes · training | 9/13 | 2,590/2,602 | 85.38 | 93.11 | 95.01 | 96.58 |
+| ScanNet++ DSLR | 5/5 | 2,673/2,673 | 71.99 | 89.39 | 93.45 | 96.66 |
 
-| Scene | Cameras | Points | AUC 1° | 3° | 5° | 10° | Extract | Match | Solve | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| botanical garden | 7/30 | 6,207 | 4.40 | 4.68 | 4.74 | 4.78 | 0.327 | 0.046 | 0.706 | 1.079 |
-| boulders | 26/26 | 18,704 | 88.63 | 96.04 | 97.62 | 98.81 | 0.222 | 0.015 | 0.551 | 0.788 |
-| bridge | 109/110 | 38,125 | 57.49 | 62.61 | 63.82 | 64.89 | 0.756 | 0.057 | 1.360 | 2.173 |
-| courtyard | 29/38 | 27,653 | 39.98 | 48.53 | 51.47 | 54.24 | 0.308 | 0.039 | 0.929 | 1.277 |
-| delivery area | 44/44 | 15,684 | 92.89 | 97.63 | 98.58 | 99.29 | 0.278 | 0.012 | 0.323 | 0.613 |
-| door | 7/7 | 4,699 | 35.29 | 72.27 | 81.46 | 88.35 | 0.170 | 0.022 | 0.612 | 0.804 |
-| electro | 40/45 | 6,408 | 47.50 | 53.25 | 54.70 | 55.92 | 0.389 | 0.029 | 0.716 | 1.134 |
-| exhibition hall | 68/68 | 3,749 | 17.70 | 22.61 | 23.88 | 25.05 | 0.455 | 0.028 | 0.765 | 1.248 |
-| facade | 68/76 | 208,977 | 66.09 | 70.87 | 72.03 | 73.09 | 0.492 | 0.049 | 1.029 | 1.571 |
-| kicker | 30/31 | 13,044 | 75.72 | 86.98 | 89.44 | 91.31 | 0.257 | 0.029 | 0.683 | 0.969 |
-| lecture room | 18/23 | 708 | 20.15 | 24.70 | 28.77 | 37.90 | 0.210 | 0.024 | 0.646 | 0.880 |
-| living room | 57/65 | 21,014 | 64.12 | 72.29 | 74.03 | 75.38 | 0.602 | 0.111 | 1.159 | 1.872 |
-| lounge | 6/10 | 34 | 20.39 | 28.10 | 30.19 | 31.76 | 0.196 | 0.024 | 0.258 | 0.478 |
-| meadow | 5/15 | 3 | 0.00 | 0.00 | 0.00 | 0.00 | 0.236 | 0.022 | 0.183 | 0.441 |
-| observatory | 27/27 | 4,844 | 66.56 | 87.85 | 92.68 | 96.34 | 0.244 | 0.016 | 0.478 | 0.738 |
-| office | 22/26 | 773 | 37.05 | 50.79 | 55.86 | 61.44 | 0.244 | 0.022 | 0.535 | 0.802 |
-| old computer | 54/54 | 2,372 | 47.29 | 58.29 | 60.85 | 62.81 | 0.338 | 0.018 | 0.552 | 0.908 |
-| pipes | 8/14 | 902 | 21.53 | 22.56 | 22.77 | 23.01 | 0.194 | 0.034 | 0.734 | 0.962 |
-| playground | 38/38 | 5,003 | 65.45 | 78.30 | 83.22 | 88.56 | 0.312 | 0.018 | 1.064 | 1.394 |
-| relief | 27/31 | 25,325 | 69.76 | 73.55 | 74.32 | 74.90 | 0.239 | 0.031 | 0.805 | 1.075 |
-| relief 2 | 25/31 | 13,015 | 50.36 | 55.62 | 57.11 | 58.64 | 0.320 | 0.036 | 0.846 | 1.202 |
-| statue | 11/11 | 8,310 | 97.33 | 99.11 | 99.47 | 99.73 | 0.178 | 0.015 | 0.435 | 0.628 |
-| terrace | 23/23 | 4,515 | 91.77 | 97.26 | 98.35 | 99.18 | 0.210 | 0.015 | 0.453 | 0.679 |
-| terrace 2 | 13/13 | 2,364 | 89.06 | 96.25 | 97.75 | 98.88 | 0.187 | 0.022 | 0.464 | 0.673 |
-| terrains | 34/42 | 11,798 | 53.54 | 58.68 | 59.74 | 60.53 | 0.317 | 0.040 | 0.914 | 1.272 |
-| **Overall** | 796/898 | 17,769 | 52.80 | 60.75 | 62.91 | 64.99 | 0.307 | 0.031 | 0.688 | 1.026 |
+A complete scene registers every camera. The 55-scene total combines only the first three datasets. The separate 13-scene set reuses Mip-NeRF 360 and adds Train and Truck from the 3DGS archive plus two Deep Blending scenes. The training split omits every eighth photo from both reconstruction and scoring.
 
-## [Tanks and Temples · 21 scenes](tnt.csv)
+### Where poses fail
 
-| Scene | Cameras | Points | AUC 1° | 3° | 5° | 10° | Extract | Match | Solve | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| tnt advn Auditorium | 298/298 | 48,236 | 76.91 | 90.51 | 93.58 | 96.28 | 0.749 | 0.136 | 1.729 | 2.614 |
-| tnt advn Ballroom | 324/324 | 116,968 | 51.70 | 69.74 | 74.20 | 78.26 | 0.392 | 0.227 | 3.134 | 3.753 |
-| tnt advn Courtroom | 301/301 | 90,753 | 71.25 | 83.85 | 86.79 | 89.28 | 0.593 | 0.117 | 1.415 | 2.126 |
-| tnt advn Museum | 301/301 | 74,747 | 64.03 | 78.84 | 82.15 | 84.87 | 0.661 | 0.122 | 1.811 | 2.595 |
-| tnt advn Palace | 484/501 | 107,572 | 26.45 | 32.16 | 33.79 | 35.33 | 0.824 | 0.266 | 2.884 | 3.974 |
-| tnt advn Temple | 294/302 | 57,831 | 55.71 | 63.91 | 65.64 | 67.07 | 0.243 | 0.075 | 1.118 | 1.436 |
-| tnt intrmdt Family | 152/152 | 74,734 | 90.20 | 96.69 | 98.01 | 99.01 | 0.202 | 0.047 | 1.222 | 1.471 |
-| tnt intrmdt Francis | 302/302 | 65,221 | 91.00 | 96.87 | 98.08 | 99.00 | 0.527 | 0.111 | 1.897 | 2.536 |
-| tnt intrmdt Horse | 151/151 | 34,720 | 94.31 | 98.10 | 98.86 | 99.43 | 0.192 | 0.042 | 0.808 | 1.041 |
-| tnt intrmdt Lighthouse | 309/309 | 82,563 | 80.00 | 93.09 | 95.83 | 97.90 | 0.501 | 0.091 | 1.296 | 1.888 |
-| tnt intrmdt M60 | 313/313 | 111,224 | 87.86 | 95.91 | 97.54 | 98.77 | 0.586 | 0.109 | 2.063 | 2.757 |
-| tnt intrmdt Panther | 314/314 | 97,946 | 91.60 | 97.14 | 98.28 | 99.14 | 0.458 | 0.094 | 1.367 | 1.919 |
-| tnt intrmdt Playground | 307/307 | 117,150 | 95.80 | 98.59 | 99.15 | 99.57 | 0.318 | 0.083 | 0.887 | 1.289 |
-| tnt intrmdt Train | 301/301 | 97,136 | 86.36 | 95.29 | 97.15 | 98.56 | 0.257 | 0.080 | 0.947 | 1.284 |
-| tnt trng Barn | 410/410 | 114,074 | 86.77 | 94.15 | 95.69 | 96.86 | 0.785 | 0.187 | 1.812 | 2.785 |
-| tnt trng Caterpillar | 383/383 | 122,400 | 92.36 | 97.35 | 98.39 | 99.19 | 0.593 | 0.127 | 1.990 | 2.710 |
-| tnt trng Church | 507/507 | 137,467 | 52.99 | 61.52 | 64.32 | 67.86 | 0.813 | 0.375 | 4.680 | 5.868 |
-| tnt trng Courthouse | 1,106/1,106 | 159,801 | 82.19 | 92.47 | 94.54 | 96.10 | 1.925 | 0.605 | 3.771 | 6.301 |
-| tnt trng Ignatius | 263/263 | 114,927 | 88.69 | 96.18 | 97.70 | 98.85 | 0.912 | 0.125 | 1.605 | 2.641 |
-| tnt trng Meetingroom | 371/371 | 91,906 | 89.83 | 96.53 | 97.91 | 98.95 | 1.138 | 0.162 | 2.172 | 3.472 |
-| tnt trng Truck | 251/251 | 83,303 | 89.04 | 96.32 | 97.79 | 98.89 | 0.567 | 0.087 | 1.280 | 1.935 |
-| **Overall** | 7,442/7,467 | 95,270 | 78.34 | 86.91 | 88.83 | 90.44 | 0.630 | 0.156 | 1.899 | 2.685 |
+These five scenes have the lowest AUC at 5° in the 55-scene suite. A retained pair has two registered cameras. The last column divides the overall score by the fraction of pairs retained.
 
-## [ScanNet++ · 5 scenes](scannetpp.csv)
+| Scene | Cameras | Pairs retained | AUC 5° · all | AUC 5° · retained |
+|---|---:|---:|---:|---:|
+| `meadow` | 5/15 | 10/105 | 0.00 | 0.00 |
+| `botanical_garden` | 7/30 | 21/435 | 4.74 | 98.23 |
+| `pipes` | 8/14 | 28/91 | 22.77 | 73.99 |
+| `exhibition_hall` | 68/68 | 2,278/2,278 | 23.88 | 23.88 |
+| `lecture_room` | 18/23 | 153/253 | 28.77 | 47.57 |
 
-| Scene | Cameras | Points | AUC 1° | 3° | 5° | 10° | Extract | Match | Solve | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 00777c41d4 | 261/261 | 141,754 | 75.59 | 91.21 | 94.67 | 97.33 | 0.374 | 0.075 | 1.203 | 1.652 |
-| 00a231a370 | 795/795 | 141,151 | 80.92 | 92.86 | 95.57 | 97.69 | 2.280 | 0.346 | 4.703 | 7.329 |
-| 0f69aefe3d | 831/831 | 187,282 | 75.39 | 91.39 | 94.81 | 97.40 | 1.913 | 0.320 | 4.258 | 6.491 |
-| 8c3169b088 | 430/430 | 84,303 | 48.85 | 79.21 | 86.98 | 93.26 | 1.296 | 0.146 | 2.082 | 3.524 |
-| ff17657f71 | 356/356 | 120,514 | 79.20 | 92.27 | 95.23 | 97.60 | 1.071 | 0.117 | 2.104 | 3.293 |
-| **Overall** | 2,673/2,673 | 135,001 | 71.99 | 89.39 | 93.45 | 96.66 | 1.387 | 0.201 | 2.870 | 4.458 |
+## Latency
 
-## [ScanNet++ geometry](geometry.csv)
+Seconds per scene. After one warmup, we select the median-time run of three for all scores and stage timings. The table reports scene means and the median total across scenes. [Individual runs](timings.csv)
 
-Distances in metres, nearest laser mesh vertices, identical pose alignment for all rows. Matched averages eight uniform draws from the fused point cloud at the sparse point count. Precision, recall and F1 use a 5 cm threshold.
+| Dataset | Extract | Match | Solve | Mean total | Median total |
+|---|---:|---:|---:|---:|---:|
+| Mip-NeRF 360 | 0.669 | 0.095 | 1.405 | 2.168 | 1.940 |
+| ETH3D DSLR | 0.307 | 0.031 | 0.688 | 1.026 | 0.962 |
+| Tanks and Temples | 0.630 | 0.156 | 1.899 | 2.685 | 2.595 |
+| **All 55 scenes** | 0.490 | 0.089 | 1.268 | 1.847 | 1.571 |
+| 13 scenes · all views | 0.636 | 0.097 | 1.416 | 2.149 | 1.989 |
+| 13 scenes · training | 0.554 | 0.085 | 1.301 | 1.940 | 1.936 |
+| ScanNet++ DSLR | 1.387 | 0.201 | 2.870 | 4.458 | 3.524 |
 
-| Output | Points | To mesh ↓ | From mesh ↓ | Sum ↓ | Precision ↑ | Recall ↑ | F1 ↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Tracks | 34,016 | 0.0460 | 0.1351 | 0.1812 | 87.45% | 39.04% | 53.66% |
-| Matched | 34,016 | 0.0285 | 0.1049 | 0.1335 | 90.96% | 48.99% | 63.34% |
-| Fused | 135,001 | 0.0286 | 0.0803 | 0.1088 | 90.97% | 60.06% | 72.24% |
+Extraction includes manifest reading, JPEG decoding and feature extraction. Solving includes refinement and depth fusion through GPU synchronization. Preparation, process startup, saving and evaluation are excluded.
+
+## Scene details
+
+Sparse and full are point counts before and after depth fusion. Each CSV also includes AUC at 3° and 10°, image dimensions and stage times.
+
+[All views · 13 scenes](views.csv) · [Training split · 13 scenes](train-only.csv) · [ETH3D · 25 scenes](eth3d.csv) · [Tanks and Temples · 21 scenes](tnt.csv) · [ScanNet++ · 5 scenes](scannetpp.csv)
+
+<details>
+<summary>All views · 13 scenes</summary>
+
+| Scene | Cameras | AUC 1° | AUC 5° | Sparse | Full | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `bicycle` | 194/194 | 91.96 | 98.34 | 39,514 | 81,079 | 1.797 |
+| `bonsai` | 292/292 | 90.07 | 98.01 | 47,837 | 193,827 | 2.408 |
+| `counter` | 240/240 | 96.46 | 99.29 | 45,147 | 119,570 | 1.792 |
+| `drjohnson` | 262/263 | 72.94 | 92.26 | 28,538 | 39,270 | 2.314 |
+| `flowers` | 173/173 | 87.95 | 97.56 | 47,867 | 70,993 | 1.940 |
+| `garden` | 185/185 | 97.45 | 99.49 | 96,635 | 277,212 | 2.177 |
+| `kitchen` | 279/279 | 92.48 | 98.50 | 79,833 | 140,105 | 2.952 |
+| `playroom` | 225/225 | 75.25 | 93.96 | 22,314 | 22,544 | 1.965 |
+| `room` | 311/311 | 91.79 | 98.35 | 53,598 | 147,197 | 2.971 |
+| `stump` | 121/125 | 87.37 | 91.77 | 33,927 | 47,958 | 1.802 |
+| `train` | 301/301 | 90.68 | 98.04 | 74,184 | 99,859 | 2.162 |
+| `treehill` | 140/141 | 61.89 | 86.26 | 45,056 | 62,767 | 1.671 |
+| `truck` | 251/251 | 95.39 | 99.07 | 54,210 | 85,627 | 1.989 |
+
+</details>
+
+<details>
+<summary>Training split · 13 scenes</summary>
+
+| Scene | Cameras | AUC 1° | AUC 5° | Sparse | Full | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `bicycle` | 169/169 | 91.45 | 98.25 | 34,604 | 66,329 | 1.261 |
+| `bonsai` | 255/255 | 90.41 | 98.08 | 44,215 | 176,460 | 2.086 |
+| `counter` | 210/210 | 96.60 | 99.32 | 41,003 | 110,075 | 1.888 |
+| `drjohnson` | 230/230 | 67.87 | 90.84 | 23,520 | 30,945 | 2.185 |
+| `flowers` | 149/151 | 87.81 | 95.41 | 42,190 | 62,293 | 2.158 |
+| `garden` | 161/161 | 96.51 | 99.30 | 91,612 | 255,928 | 1.999 |
+| `kitchen` | 244/244 | 92.91 | 98.58 | 76,670 | 132,528 | 2.259 |
+| `playroom` | 195/196 | 74.82 | 93.18 | 19,041 | 19,288 | 1.886 |
+| `room` | 272/272 | 90.15 | 98.02 | 49,051 | 137,359 | 2.681 |
+| `stump` | 102/109 | 81.06 | 85.92 | 25,607 | 33,113 | 1.646 |
+| `train` | 263/263 | 90.24 | 97.90 | 66,223 | 88,344 | 1.936 |
+| `treehill` | 121/123 | 55.13 | 81.33 | 39,542 | 53,191 | 1.607 |
+| `truck` | 219/219 | 94.93 | 98.98 | 49,528 | 77,589 | 1.635 |
+
+</details>
+
+<details>
+<summary>ETH3D · 25 scenes</summary>
+
+| Scene | Cameras | AUC 1° | AUC 5° | Sparse | Full | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `botanical_garden` | 7/30 | 4.40 | 4.74 | 6,207 | 6,207 | 1.079 |
+| `boulders` | 26/26 | 88.63 | 97.62 | 17,276 | 18,704 | 0.788 |
+| `bridge` | 109/110 | 57.49 | 63.82 | 16,019 | 38,125 | 2.173 |
+| `courtyard` | 29/38 | 39.98 | 51.47 | 13,985 | 27,653 | 1.277 |
+| `delivery_area` | 44/44 | 92.89 | 98.58 | 9,572 | 15,684 | 0.613 |
+| `door` | 7/7 | 35.29 | 81.46 | 4,698 | 4,699 | 0.804 |
+| `electro` | 40/45 | 47.50 | 54.70 | 6,388 | 6,408 | 1.134 |
+| `exhibition_hall` | 68/68 | 17.70 | 23.88 | 3,742 | 3,749 | 1.248 |
+| `facade` | 68/76 | 66.09 | 72.03 | 33,206 | 208,977 | 1.571 |
+| `kicker` | 30/31 | 75.72 | 89.44 | 5,454 | 13,044 | 0.969 |
+| `lecture_room` | 18/23 | 20.15 | 28.77 | 705 | 708 | 0.880 |
+| `living_room` | 57/65 | 64.12 | 74.03 | 6,772 | 21,014 | 1.872 |
+| `lounge` | 6/10 | 20.39 | 30.19 | 34 | 34 | 0.478 |
+| `meadow` | 5/15 | 0.00 | 0.00 | 3 | 3 | 0.441 |
+| `observatory` | 27/27 | 66.56 | 92.68 | 4,505 | 4,844 | 0.738 |
+| `office` | 22/26 | 37.05 | 55.86 | 749 | 773 | 0.802 |
+| `old_computer` | 54/54 | 47.29 | 60.85 | 2,205 | 2,372 | 0.908 |
+| `pipes` | 8/14 | 21.53 | 22.77 | 876 | 902 | 0.962 |
+| `playground` | 38/38 | 65.45 | 83.22 | 4,991 | 5,003 | 1.394 |
+| `relief` | 27/31 | 69.76 | 74.32 | 7,839 | 25,325 | 1.075 |
+| `relief_2` | 25/31 | 50.36 | 57.11 | 8,080 | 13,015 | 1.202 |
+| `statue` | 11/11 | 97.33 | 99.47 | 3,493 | 8,310 | 0.628 |
+| `terrace` | 23/23 | 91.77 | 98.35 | 3,190 | 4,515 | 0.679 |
+| `terrace_2` | 13/13 | 89.06 | 97.75 | 1,529 | 2,364 | 0.673 |
+| `terrains` | 34/42 | 53.54 | 59.74 | 5,813 | 11,798 | 1.272 |
+
+</details>
+
+<details>
+<summary>Tanks and Temples · 21 scenes</summary>
+
+| Scene | Cameras | AUC 1° | AUC 5° | Sparse | Full | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `tnt_advn_Auditorium` | 298/298 | 76.91 | 93.58 | 27,623 | 48,236 | 2.614 |
+| `tnt_advn_Ballroom` | 324/324 | 51.70 | 74.20 | 59,418 | 116,968 | 3.753 |
+| `tnt_advn_Courtroom` | 301/301 | 71.25 | 86.79 | 58,818 | 90,753 | 2.126 |
+| `tnt_advn_Museum` | 301/301 | 64.03 | 82.15 | 41,001 | 74,747 | 2.595 |
+| `tnt_advn_Palace` | 484/501 | 26.45 | 33.79 | 74,961 | 107,572 | 3.974 |
+| `tnt_advn_Temple` | 294/302 | 55.71 | 65.64 | 33,484 | 57,831 | 1.436 |
+| `tnt_intrmdt_Family` | 152/152 | 90.20 | 98.01 | 42,263 | 74,734 | 1.471 |
+| `tnt_intrmdt_Francis` | 302/302 | 91.00 | 98.08 | 48,088 | 65,221 | 2.536 |
+| `tnt_intrmdt_Horse` | 151/151 | 94.31 | 98.86 | 22,688 | 34,720 | 1.041 |
+| `tnt_intrmdt_Lighthouse` | 309/309 | 80.00 | 95.83 | 66,834 | 82,563 | 1.888 |
+| `tnt_intrmdt_M60` | 313/313 | 87.86 | 97.54 | 69,042 | 111,224 | 2.757 |
+| `tnt_intrmdt_Panther` | 314/314 | 91.60 | 98.28 | 62,485 | 97,946 | 1.919 |
+| `tnt_intrmdt_Playground` | 307/307 | 95.80 | 99.15 | 81,757 | 117,150 | 1.289 |
+| `tnt_intrmdt_Train` | 301/301 | 86.36 | 97.15 | 72,021 | 97,136 | 1.284 |
+| `tnt_trng_Barn` | 410/410 | 86.77 | 95.69 | 89,871 | 114,074 | 2.785 |
+| `tnt_trng_Caterpillar` | 383/383 | 92.36 | 98.39 | 79,033 | 122,400 | 2.710 |
+| `tnt_trng_Church` | 507/507 | 52.99 | 64.32 | 66,374 | 137,467 | 5.868 |
+| `tnt_trng_Courthouse` | 1,106/1,106 | 82.19 | 94.54 | 125,919 | 159,801 | 6.301 |
+| `tnt_trng_Ignatius` | 263/263 | 88.69 | 97.70 | 67,891 | 114,927 | 2.641 |
+| `tnt_trng_Meetingroom` | 371/371 | 89.83 | 97.91 | 46,896 | 91,906 | 3.472 |
+| `tnt_trng_Truck` | 251/251 | 89.04 | 97.79 | 52,252 | 83,303 | 1.935 |
+
+</details>
+
+<details>
+<summary>ScanNet++ · 5 scenes</summary>
+
+| Scene | Cameras | AUC 1° | AUC 5° | Sparse | Full | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `00777c41d4` | 261/261 | 75.59 | 94.67 | 27,353 | 141,754 | 1.652 |
+| `00a231a370` | 795/795 | 80.92 | 95.57 | 55,591 | 141,151 | 7.329 |
+| `0f69aefe3d` | 831/831 | 75.39 | 94.81 | 38,159 | 187,282 | 6.491 |
+| `8c3169b088` | 430/430 | 48.85 | 86.98 | 24,578 | 84,303 | 3.524 |
+| `ff17657f71` | 356/356 | 79.20 | 95.23 | 24,401 | 120,514 | 3.293 |
+
+</details>

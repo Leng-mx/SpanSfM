@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-BACKGROUND = (15, 22, 31)
+BACKGROUND = (248, 248, 244)
 WIDTH = 1024  # Width of one panel, rendered at 2x for antialiasing.
 
 
@@ -27,7 +27,7 @@ def cameras(draw, project, centers, rotations, K, radius, frame_ids):
     )
     corners = project(centers[:, None, :] + plane @ rotations)[:, :, :2]
     xy = project(centers)[:, :2]
-    palette = [(24, 193, 250), (92, 255, 227), (255, 230, 162), (255, 152, 91)]
+    palette = [(23, 45, 54), (30, 106, 111), (159, 105, 74), (198, 62, 25)]
     order = frame_ids / max(frame_ids[-1], 1)
     colors = (
         np.column_stack(
@@ -54,7 +54,7 @@ def cameras(draw, project, centers, rotations, K, radius, frame_ids):
             continue
         shown.append(i)
         box = list(map(tuple, corners[i]))
-        draw.polygon(box, (*color, 55))
+        draw.polygon(box, (*color, 30))
         draw.line(box + [box[0]], color, width=4)
         for corner in box:
             draw.line([corner, (x, y)], (*color, 240), width=3)
@@ -127,6 +127,21 @@ def gallery(results, output):
     image.save(output / "gallery.webp", quality=92, method=5)
 
 
+def inspector(root, output):
+    """Reproduce the two-scene interactive example with the cover orientation."""
+    from explore import pack, write
+
+    models = []
+    for scene, angle, radius, height in (
+        ("garden", [58, 13], 1.27, 0.621),
+        ("kitchen", [211, 23], 1.5, 0.594),
+    ):
+        model = pack(root / scene)
+        model.update(zoom=1.10, angle=angle, radius=radius, centre=[0, height, 0])
+        models.append(model)
+    write(models, output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
@@ -134,18 +149,32 @@ def main():
     parser.add_argument(
         "--gallery", action="store_true", help="Render ETH3D and Tanks and Temples"
     )
+    parser.add_argument(
+        "--inspector", type=Path, help="Also write the Garden and Kitchen HTML demo"
+    )
     args = parser.parse_args()
+    if args.inspector and args.gallery:
+        parser.error(
+            "The inspector requires the directory containing Garden and Kitchen"
+        )
+    if args.inspector:
+        inspector(args.results, args.inspector)
     args.output.mkdir(parents=True, exist_ok=True)
     if args.gallery:
         gallery(args.results, args.output)
         return
+    from cover import cover
+
+    cover(load_model(args.results / "garden")).save(
+        args.output / "cover.webp", quality=93, method=6
+    )
     # azimuth, elevation, panel span, vertical offset, clipping radius
     views = {
         "garden": ((5, 23, 3.58, 0.365, 1.68), (75, 20, 1.98, -0.085, 1.46)),
         "kitchen": ((211, 23, 3.36, 0.405, 1.52), (166, 26, 2.08, 0.075, 1.29)),
     }
     overview = Image.new("RGB", (2 * WIDTH, 700), BACKGROUND)
-    comparison = Image.new("RGB", (2 * WIDTH + 4, 2 * 600 + 4), (62, 69, 79))
+    comparison = Image.new("RGB", (2 * WIDTH + 4, 2 * 600 + 4), BACKGROUND)
     for row, (scene, (wide, detail)) in enumerate(views.items()):
         model = load_model(args.results / scene)
         overview.paste(panel(model, wide, 700, show_cameras=True), (row * WIDTH, 0))

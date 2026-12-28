@@ -13,7 +13,17 @@ SUITES = {
     "tnt": "Tanks and Temples · 21 scenes",
     "scannetpp": "ScanNet++ · 5 scenes",
 }
-MIP = "bicycle bonsai counter flowers garden kitchen room stump treehill".split()
+MIP = [
+    "bicycle",
+    "bonsai",
+    "counter",
+    "flowers",
+    "garden",
+    "kitchen",
+    "room",
+    "stump",
+    "treehill",
+]
 STAGES = ("extraction_s", "matching_s", "solver_s")
 
 
@@ -24,15 +34,6 @@ def read(path):
 
 def average(rows, key):
     return mean(float(r[key]) for r in rows)
-
-
-def line(label, rows):
-    counts = [sum(int(r[k]) for r in rows) for k in ("reg", "n")]
-    auc = " | ".join(
-        f"{average(rows, k):.2f}" for k in ("auc1", "auc3", "auc5", "auc10")
-    )
-    times = " | ".join(f"{average(rows, k):.3f}" for k in (*STAGES, "total_s"))
-    return f"| {label} | {counts[0]:,}/{counts[1]:,} | {average(rows, 'points'):,.0f} | {auc} | {times} |"
 
 
 def collect(suites, root, dest):
@@ -82,52 +83,232 @@ def collect(suites, root, dest):
         w.writerows(samples)
 
 
+def table(headers, rows):
+    print("| " + " | ".join(headers) + " |")
+    print("|---|" + "---:|" * (len(headers) - 1))
+    for cells in rows:
+        print("| " + " | ".join(cells) + " |")
+    print()
+
+
+def coverage(geometry):
+    kinds = {
+        "tracks": "Sparse tracks",
+        "matched": "Matched count",
+        "fused": "Full cloud",
+    }
+    sets = {k: [r for r in geometry if r["output"] == k] for k in kinds}
+    scores = [average(rows, "f1_5cm") for rows in sets.values()]
+    print("## Point coverage\n")
+    print(
+        "Across the five ScanNet++ DSLR development scenes, sparse tracks scored "
+        f"**{scores[0]:.2%}** mean F1 at 5 cm. Sampling the fused cloud at the "
+        f"same point count gave **{scores[1]:.2%}** "
+        f"({100 * (scores[1] - scores[0]):+.2f} percentage points). "
+        f"The full cloud scored **{scores[2]:.2%}**.\n"
+    )
+    print(
+        "Each scene uses one alignment fitted to camera centres. The full cloud contains "
+        "tracks and depth points. For the matched count, we average eight uniform draws "
+        "from the full cloud, each the size of the sparse set.\n"
+    )
+    summary = []
+    for k, rows in sets.items():
+        summary.append(
+            [
+                kinds[k],
+                f"{average(rows, 'points'):,.0f}",
+                f"{100 * average(rows, 'point_to_mesh_m'):.2f} cm",
+                f"{100 * average(rows, 'mesh_to_point_m'):.2f} cm",
+                f"{average(rows, 'precision_5cm'):.2%}",
+                f"{average(rows, 'recall_5cm'):.2%}",
+            ]
+        )
+    table(
+        [
+            "Point set",
+            "Mean points",
+            "Point → mesh",
+            "Mesh → point",
+            "Precision",
+            "Recall",
+        ],
+        summary,
+    )
+    print(
+        "Chamfer distance (CD, cm) sums the two mean nearest-neighbour distances to and "
+        "from laser mesh vertices. Precision, recall and F1 use a 5 cm threshold. "
+        "[Geometry CSV](geometry.csv)\n"
+    )
+    comparison = []
+    for scene in sorted({r["scene"] for r in geometry}):
+        rows = {r["output"]: r for r in geometry if r["scene"] == scene}
+        if rows["tracks"]["points"] != rows["matched"]["points"]:
+            raise ValueError(f"Point counts differ in {scene}")
+        comparison.append(
+            [
+                f"`{scene}`",
+                *(f"{float(rows[k]['f1_5cm']):.2%}" for k in kinds),
+                *(f"{100 * float(rows[k]['cd_m']):.2f}" for k in kinds),
+            ]
+        )
+    comparison.append(
+        [
+            "**Mean**",
+            *(f"{v:.2%}" for v in scores),
+            *(f"{100 * average(rows, 'cd_m'):.2f}" for rows in sets.values()),
+        ]
+    )
+    table(
+        [
+            "Scene",
+            "Sparse F1",
+            "Matched F1",
+            "Full F1",
+            "Sparse CD",
+            "Matched CD",
+            "Full CD",
+        ],
+        comparison,
+    )
+
+
+def cameras(rows):
+    return "/".join(f"{sum(int(r[k]) for r in rows):,}" for k in ("reg", "n"))
+
+
+def poses(groups, primary):
+    print("## Pose robustness\n")
+    print(
+        "All photos are undistorted and calibrated. For each pair, *e* is the larger of "
+        "the rotation and translation-direction errors. AUC at *t* degrees is the mean "
+        "of `max(0, 1 − e/t)` as a percentage. Missing cameras score zero on every "
+        "affected pair. We average scenes equally and pool camera counts.\n"
+    )
+    rows = []
+    for label, group in groups:
+        complete = sum(r["n"] == r["reg"] for r in group)
+        rows.append(
+            [
+                label,
+                f"{complete}/{len(group)}",
+                cameras(group),
+                *(
+                    f"{average(group, key):.2f}"
+                    for key in ("auc1", "auc3", "auc5", "auc10")
+                ),
+            ]
+        )
+    table(["Dataset", "Complete scenes", "Cameras", "AUC 1°", "3°", "5°", "10°"], rows)
+    print(
+        "A complete scene registers every camera. The 55-scene total combines only the "
+        "first three datasets. The separate 13-scene set reuses Mip-NeRF 360 and adds "
+        "Train and Truck from the 3DGS archive plus two Deep Blending scenes. The "
+        "training split omits every eighth photo from both reconstruction and scoring.\n"
+    )
+    print("### Where poses fail\n")
+    print(
+        "These five scenes have the lowest AUC at 5° in the 55-scene suite. "
+        "A retained pair has two registered cameras. The last column divides the "
+        "overall score by the fraction of pairs retained.\n"
+    )
+    cases = []
+    for r in sorted(primary, key=lambda r: float(r["auc5"]))[:5]:
+        n, k = int(r["n"]), int(r["reg"])
+        total, kept = n * (n - 1) // 2, k * (k - 1) // 2
+        auc = float(r["auc5"])
+        cases.append(
+            [
+                f"`{r['scene']}`",
+                cameras([r]),
+                f"{kept:,}/{total:,}",
+                f"{auc:.2f}",
+                f"{auc * total / kept:.2f}" if kept and k >= 4 else "—",
+            ]
+        )
+    table(
+        ["Scene", "Cameras", "Pairs retained", "AUC 5° · all", "AUC 5° · retained"],
+        cases,
+    )
+
+
+def latency(groups):
+    print("## Latency\n")
+    print(
+        "Seconds per scene. After one warmup, we select the median-time run of three "
+        "for all scores and stage timings. The table reports scene means and the "
+        "median total across scenes. [Individual runs](timings.csv)\n"
+    )
+    rows = []
+    for label, group in groups:
+        rows.append(
+            [
+                label,
+                *(f"{average(group, key):.3f}" for key in (*STAGES, "total_s")),
+                f"{median(float(r['total_s']) for r in group):.3f}",
+            ]
+        )
+    table(["Dataset", "Extract", "Match", "Solve", "Mean total", "Median total"], rows)
+    print(
+        "Extraction includes manifest reading, JPEG decoding and feature extraction. "
+        "Solving includes refinement and depth fusion through GPU synchronization. "
+        "Preparation, process startup, saving and evaluation are excluded.\n"
+    )
+
+
+def details(suites):
+    print("## Scene details\n")
+    print(
+        "Sparse and full are point counts before and after depth fusion. "
+        "Each CSV also includes AUC at 3° and 10°, image dimensions and stage times.\n"
+    )
+    print(" · ".join(f"[{label}]({key}.csv)" for key, label in SUITES.items()))
+    for key, group in suites.items():
+        print(f"\n<details>\n<summary>{SUITES[key]}</summary>\n")
+        rows = []
+        for r in group:
+            rows.append(
+                [
+                    f"`{r['scene']}`",
+                    cameras([r]),
+                    f"{float(r['auc1']):.2f}",
+                    f"{float(r['auc5']):.2f}",
+                    f"{int(r['sparse_points']):,}",
+                    f"{int(r['points']):,}",
+                    f"{float(r['total_s']):.3f}",
+                ]
+            )
+        table(
+            ["Scene", "Cameras", "AUC 1°", "AUC 5°", "Sparse", "Full", "Time (s)"], rows
+        )
+        print("</details>")
+
+
 def report(suites, geometry):
-    print("# Measured reconstructions\n")
+    print("# SpanSfM measurements\n")
     print(
-        "[Setup and metric definitions](../README.md) · [Three measured runs per scene](timings.csv)\n"
+        "[Point coverage](#point-coverage) · [Pose robustness](#pose-robustness) · "
+        "[Latency](#latency) · [Scene details](#scene-details) · "
+        "[Reproduce](../README.md)\n"
     )
-    print(
-        "Each row uses one run for poses, points and timing. Registration counts cameras. All other summary columns are arithmetic means over scenes. AUC is in percent and time is in seconds. Extraction includes JPEG input. Solve includes refinement and cloud fusion.\n"
+    groups = [
+        ("Mip-NeRF 360", [r for r in suites["views"] if r["scene"] in MIP]),
+        ("ETH3D DSLR", suites["eth3d"]),
+        ("Tanks and Temples", suites["tnt"]),
+    ]
+    primary = [r for _, group in groups for r in group]
+    groups.extend(
+        [
+            ("**All 55 scenes**", primary),
+            ("13 scenes · all views", suites["views"]),
+            ("13 scenes · training", suites["train-only"]),
+            ("ScanNet++ DSLR", suites["scannetpp"]),
+        ]
     )
-    header = "| Scene | Cameras | Points | AUC 1° | 3° | 5° | 10° | Extract | Match | Solve | Total |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
-    mip = [r for r in suites["views"] if r["scene"] in MIP]
-    print("## Pose suite · 55 scenes\n")
-    print(
-        "The nine Mip-NeRF 360 sequences also appear in the all-views table. Train and Truck use the calibrated half-resolution release here. The 13-scene tables below use the 3DGS archive. Each suite is evaluated separately.\n"
-    )
-    print(header)
-    print(line("Mip-NeRF 360", mip))
-    print(line("ETH3D", suites["eth3d"]))
-    print(line("Tanks and Temples", suites["tnt"]))
-    print(line("**All 55**", mip + suites["eth3d"] + suites["tnt"]))
-    for key, rows in suites.items():
-        print(f"\n## [{SUITES[key]}]({key}.csv)\n")
-        print(header)
-        for r in rows:
-            print(line(r["scene"].replace("_", " "), [r]))
-        print(line("**Overall**", rows))
-    print("\n## [ScanNet++ geometry](geometry.csv)\n")
-    print(
-        "Distances in metres, nearest laser mesh vertices, identical pose alignment for all rows. Matched averages eight uniform draws from the fused point cloud at the sparse point count. Precision, recall and F1 use a 5 cm threshold.\n"
-    )
-    print(
-        "| Output | Points | To mesh ↓ | From mesh ↓ | Sum ↓ | Precision ↑ | Recall ↑ | F1 ↑ |"
-    )
-    print("|---|---:|---:|---:|---:|---:|---:|---:|")
-    for kind in ("tracks", "matched", "fused"):
-        group = [r for r in geometry if r["output"] == kind]
-        dist = " | ".join(
-            f"{average(group, k):.4f}"
-            for k in ("point_to_mesh_m", "mesh_to_point_m", "cd_m")
-        )
-        rates = " | ".join(
-            f"{average(group, k):.2%}"
-            for k in ("precision_5cm", "recall_5cm", "f1_5cm")
-        )
-        print(
-            f"| {kind.title()} | {average(group, 'points'):,.0f} | {dist} | {rates} |"
-        )
+    coverage(geometry)
+    poses(groups, primary)
+    latency(groups)
+    details(suites)
 
 
 if __name__ == "__main__":

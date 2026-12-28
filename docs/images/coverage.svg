@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 382" width="1080" height="382" role="img">
+<title>ScanNet++ point coverage at 5 cm</title>
+<desc>F1 scores for observed tracks, fused samples at the same count, and complete clouds. Larger is better.</desc>
+<rect width="1080" height="382" fill="#f8f8f4"/>
+<rect y="319" width="1080" height="63" fill="#eeeee8"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="19" style="font-variant-numeric:tabular-nums">
+<text x="28" y="38" text-anchor="start" fill="#172d36" font-weight="700" font-size="21">ScanNet++</text>
+<text x="28" y="64" text-anchor="start" fill="#5d6b6d" font-weight="400" font-size="17">F1 at 5 cm (%)</text>
+<text x="252" y="58" text-anchor="middle" fill="#5d6b6d" font-weight="400" font-size="16">40%</text>
+<path d="M252 73V364" stroke="#d7dbd6"/>
+<text x="352" y="58" text-anchor="middle" fill="#5d6b6d" font-weight="400" font-size="16">50%</text>
+<path d="M352 73V364" stroke="#d7dbd6"/>
+<text x="452" y="58" text-anchor="middle" fill="#5d6b6d" font-weight="400" font-size="16">60%</text>
+<path d="M452 73V364" stroke="#d7dbd6"/>
+<text x="552" y="58" text-anchor="middle" fill="#5d6b6d" font-weight="400" font-size="16">70%</text>
+<path d="M552 73V364" stroke="#d7dbd6"/>
+<text x="652" y="58" text-anchor="middle" fill="#5d6b6d" font-weight="400" font-size="16">80%</text>
+<path d="M652 73V364" stroke="#d7dbd6"/>
+<circle cx="724" cy="33" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
+<text x="773" y="40" text-anchor="middle" fill="#172d36" font-weight="600" font-size="18">Tracks</text>
+<circle cx="841" cy="33" r="5.6" fill="#f8f8f4" stroke="#b93e22" stroke-width="2.4"/>
+<text x="902" y="40" text-anchor="middle" fill="#172d36" font-weight="600" font-size="18">Matched</text>
+<circle cx="991" cy="33" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
+<text x="1026" y="40" text-anchor="middle" fill="#b93e22" font-weight="600" font-size="18">Full</text>
+<text x="893" y="64" text-anchor="middle" fill="#5d6b6d" font-weight="400" font-size="15">Same count</text>
+<text x="28" y="105" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">00777c41d4</text>
+<path d="M240.78 98H532.65" stroke="#c3b6a8" stroke-width="3"/>
+<circle cx="240.78" cy="98" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
+<text x="798" y="105" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">38.88</text>
+<circle cx="366.62" cy="98" r="5.6" fill="#f8f8f4" stroke="#b93e22" stroke-width="2.4"/>
+<text x="930" y="105" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">51.46</text>
+<circle cx="532.65" cy="98" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
+<text x="1048" y="105" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">68.06</text>
+<text x="28" y="151" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">00a231a370</text>
+<path d="M407.45 144H541.96" stroke="#c3b6a8" stroke-width="3"/>
+<circle cx="407.45" cy="144" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
+<text x="798" y="151" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">55.54</text>
+<circle cx="499.71" cy="144" r="5.6" fill="#f8f8f4" stroke="#b93e22" stroke-width="2.4"/>
+<text x="930" y="151" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">64.77</text>
+<circle cx="541.96" cy="144" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
+<text x="1048" y="151" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">69.00</text>
+<text x="28" y="197" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">0f69aefe3d</text>
+<path d="M497.49 190H650.16" stroke="#c3b6a8" stroke-width="3"/>
+<circle cx="497.49" cy="190" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
+<text x="798" y="197" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">64.55</text>
+<circle cx="584.36" cy="190" r="5.6" fill="#f8f8f4" stroke="#b93e22" stroke-width="2.4"/>
+<text x="930" y="197" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">73.24</text>
+<circle cx="650.16" cy="190" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
+<text x="1048" y="197" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">79.82</text>
+<text x="28" y="243" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">8c3169b088</text>
+<path d="M379.83 236H499.07" stroke="#c3b6a8" stroke-width="3"/>
+<circle cx="379.83" cy="236" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
+<text x="798" y="243" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">52.78</text>
+<circle cx="397.33" cy="236" r="5.6" fill="#f8f8f4" stroke="#b93e22" stroke-width="2.4"/>
+<text x="930" y="243" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">54.53</text>
+<circle cx="499.07" cy="236" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
+<text x="1048" y="243" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">64.71</text>
+<text x="28" y="289" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">ff17657f71</text>
+<path d="M417.55 282H648.22" stroke="#c3b6a8" stroke-width="3"/>
+<circle cx="417.55" cy="282" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
+<text x="798" y="289" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">56.55</text>
+<circle cx="579.15" cy="282" r="5.6" fill="#f8f8f4" stroke="#b93e22" stroke-width="2.4"/>
+<text x="930" y="289" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">72.71</text>
+<circle cx="648.22" cy="282" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
+<text x="1048" y="289" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">79.62</text>
+<text x="28" y="343" text-anchor="start" fill="#172d36" font-weight="700" font-size="19">Mean</text>
+<path d="M388.62 336H574.41" stroke="#c3b6a8" stroke-width="3"/>
+<circle cx="388.62" cy="336" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
+<text x="798" y="343" text-anchor="end" fill="#172d36" font-weight="700" font-size="19">53.66</text>
+<circle cx="485.43" cy="336" r="5.6" fill="#f8f8f4" stroke="#b93e22" stroke-width="2.4"/>
+<text x="930" y="343" text-anchor="end" fill="#172d36" font-weight="700" font-size="19">63.34</text>
+<circle cx="574.41" cy="336" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
+<text x="1048" y="343" text-anchor="end" fill="#b93e22" font-weight="700" font-size="19">72.24</text>
+</g></svg>

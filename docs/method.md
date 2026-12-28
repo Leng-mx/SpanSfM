@@ -1,8 +1,22 @@
-# From calibrated photos to a point cloud
+# Where the points come from
 
-The [pipeline](../spansfm/pipeline.py) first estimates poses from tracks. It then reuses two sources of evidence at fixed poses. Unused feature matches recover landmarks with explicit observations. Depth agreement fills in regions where the detector finds few corners.
+[SpanSfM](../README.md) · [Run the inspector](guide.md#inspect) · [Model format](#model-format)
 
-## Cameras
+On [Garden](../benchmarks/results/views.csv), the solver registered 185 cameras and returned 277,212 points. The point order records how the geometry was built. Reading the array from the beginning gives three successive reconstructions.
+
+| Point range in `X` | Added | Evidence |
+|---|---:|---|
+| `[:89011]` | 89,011 | Tracks retained after pose refinement and uncertainty checks |
+| `[89011:96635]` | 7,624 | 5,689 recovered from existing tracks and 1,935 from pairs |
+| `[96635:]` | 180,577 | Depth candidates supported by additional views |
+
+All three share the final camera poses. The counts above come from the recorded Garden run. For a different model, read `initial_count` and `sparse_count` directly.
+
+![Same viewpoint before and after depth fusion on Garden and Kitchen](images/fusion.webp)
+
+*Garden above, Kitchen below. The left column includes all observed tracks. The right column adds depth samples. Each pair uses the same point size and projection.*
+
+## From photos to poses
 
 1. Probe texture on up to 13 frames. Decode JPEGs in parallel, build the RGB pyramid and detect up to 1,024 SIFT features per view at 448 or 640 pixels wide. [Profiles](../spansfm/config.py) depend on observed corner counts. No scene name enters this decision.
 2. Combine nearby frames with candidates from a descriptor search. Enforce local motion consistency and build tracks across at least three views. A two-view seed starts [incremental registration](../spansfm/registration.py). Resection and bundle adjustment grow the map.
@@ -19,6 +33,8 @@ $$
 Depth, residual and parallax checks reject ambiguous tracks. Unassigned two-view matches must also pass a mutual consistency check. This step leaves the cameras unchanged.
 
 ## Reusing the sweep
+
+Garden produced 1,398,600 depth grid locations. The [guided patch search](../spansfm/sweep.py) selected 129,870 seeds for pose refinement. The [fusion stage](../spansfm/fusion.py) can still use the full grid. A sample with an uncertain position along an edge can have a reliable depth when seen from several other cameras.
 
 For an anchor depth, project its point into up to 24 other depth maps, excluding the anchor and the three cameras used by its sweep. Let $z_i$ be the projected depth, $\Delta_i$ the observed minus projected depth and $s_i$ the target correlation. For valid, geometrically consistent projections with $|e_i|<1$, use
 
@@ -59,3 +75,19 @@ The reconstruction is defined up to a global similarity. Indices start at zero. 
 | `depth_votes` | Support, free-space conflict, angular support and anchor score |
 
 The [COLMAP exporter](../tools/export_colmap.py) adds 0.5 to both principal point and observations to match COLMAP's pixel convention. It writes only registered cameras and points with observation tracks. Use the PLY for all points.
+
+## Read a reconstruction
+
+```python
+import numpy as np
+
+with np.load("runs/views/garden/cloud.npz", allow_pickle=False) as cloud:
+    boundary = int(cloud["sparse_count"])
+    tracks = cloud["X"][:boundary]
+    depth = cloud["X"][boundary:]
+    cameras, votes = cloud["depth_anchor"][:, 0], cloud["depth_votes"]
+    assert len(depth) == len(cameras) == len(votes)
+    print(len(tracks), len(depth))
+```
+
+For one tracked point `j`, use `pi == j` to select the corresponding rows of `ci` and `uv`. For a depth point at index `j`, read row `j - sparse_count` of `depth_anchor` and `depth_votes`. These store the source and aggregate checks. The individual voting cameras are not saved.
