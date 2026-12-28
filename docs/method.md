@@ -2,6 +2,10 @@
 
 [SpanSfM](../README.md) · [Run the inspector](guide.md#inspect) · [Model format](#model-format)
 
+![One Garden projection with tracks, extra depth points and the complete cloud](images/cover.webp)
+
+*Garden from left to right. Dark points are feature tracks. Orange points are depth additions. The final band shows the combined cloud in photographic color.*
+
 On [Garden](../benchmarks/results/views.csv), the solver registered 185 cameras and returned 277,212 points. The point order records how the geometry was built. Reading the array from the beginning gives three successive reconstructions.
 
 | Point range in `X` | Added | Evidence |

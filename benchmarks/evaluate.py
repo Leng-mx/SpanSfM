@@ -1,6 +1,5 @@
-"""Evaluate registered poses on calibrated photo sets with the FlashSfM AUC convention.
+"""Evaluate calibrated reconstructions over all unordered camera pairs.
 
-See https://github.com/harryzhangzhx/FlashSfM/blob/main/flashsfm/evalpose.py
 The model and reference are NPZ files with files, R and t (world to camera).
 """
 

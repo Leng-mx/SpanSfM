@@ -1,6 +1,6 @@
 # Reproduce the measurements
 
-[Per-scene results](results/README.md) · [Raw timings](results/timings.csv) · [Geometry](results/geometry.csv)
+[Baseline comparison](baselines.md) · [Per-scene results](results/README.md) · [Raw timings](results/timings.csv) · [Geometry](results/geometry.csv)
 
 ![Reconstructed camera paths and colored point clouds for four benchmark sequences](../docs/images/gallery.webp)
 
@@ -12,6 +12,7 @@ Run all commands from the repository root after [building SpanSfM](../docs/guide
 
 | Question | Inputs | Output |
 |---|---|---|
+| How do the four calibrated pipelines compare? | Five ScanNet++ scenes and [baseline runners](reference/README.md) | [Poses, geometry and stage times](baselines.md) |
 | Does depth fusion improve coverage at a fixed point budget? | Five [ScanNet++ DSLR](#scannet-dslr) scenes with laser meshes | F1, precision, recall and both directions of point distance |
 | How often does a reconstruction register every view? | Nine Mip-NeRF 360 scenes from [the 13-scene set](#thirteen-photo-sequences), [ETH3D](#eth3d-dslr) and [Tanks and Temples](#tanks-and-temples) | Camera counts, relative pose AUC and elapsed time |
 | How much changes when every eighth photo is withheld? | [Thirteen scenes](#thirteen-photo-sequences), all images and training subset | Two pose tables with identical scene names |
@@ -45,7 +46,7 @@ python benchmarks/evaluate.py data/train-only runs/train-only --csv runs/train-o
 
 ## ScanNet++ DSLR
 
-Use [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation) with `<scene>/dslr/resized_undistorted_images/` and `<scene>/dslr/nerfstudio/transforms_undistorted.json`. Each scene contributes every DSLR view, including the official test split and flagged frames.
+Obtain [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation) under the [dataset terms](https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf). Use `<scene>/dslr/resized_undistorted_images/` and `<scene>/dslr/nerfstudio/transforms_undistorted.json`. Each scene contributes every DSLR view, including the official test split and flagged frames.
 
 ```bash
 python tools/prepare.py data/scannetpp data/scan --dataset scannetpp
@@ -60,9 +61,9 @@ Geometry scoring also needs `<scene>/scans/mesh_aligned_0.05.ply`. [geometry.py]
 
 ## Metrics
 
-[The FlashSfM pose protocol](https://github.com/harryzhangzhx/FlashSfM/blob/main/flashsfm/evalpose.py) defines the error of each unordered pair as the larger of its relative rotation and translation-direction errors, in degrees. At threshold *t*, AUC equals 100 times the mean of `max(0, 1 − error/t)`. We report FlashSfM's thresholds of 1°, 3° and 5° plus 10°. A missing camera earns zero credit on every affected pair. We assign zero AUC if fewer than four cameras register. Registration counts finite output poses. The scorer matches by filename stem and rejects unexpected or duplicate views.
+For each unordered image pair, use the larger of the relative rotation error and the translation-direction error, in degrees. At threshold *t*, AUC equals 100 times the mean of `max(0, 1 − error/t)`. We report thresholds of 1°, 3°, 5° and 10°. A missing camera earns zero credit on every affected pair. We assign zero AUC if fewer than four cameras register. Registration counts finite output poses. The scorer matches by filename stem and rejects unexpected or duplicate views.
 
-The camera settings differ from the [FlashSfM benchmarks](https://github.com/harryzhangzhx/FlashSfM/tree/main/benchmarks/sfm). This repository supplies calibration and estimates camera poses. FlashSfM also reports unknown-intrinsics runs. The 13 scenes above use their view synthesis datasets for a pose experiment. Only the first nine form the Mip-NeRF 360 pose suite.
+We supply calibration for every scene. Only the nine Mip-NeRF 360 scenes from the 13-sequence set enter the 55-scene pose summary. Truck and Train also appear in the larger Tanks and Temples suite.
 
 With the commands above, the solver warms up on each scene and exports the median-time reconstruction from three subsequent runs. Each CSV pairs quality and stage times from that reconstruction. It includes the decoded width and height, feature detection width, and separate counts for observed tracks and depth-fused points. Reading JPEGs and computing features are included. Dataset conversion, output serialization and evaluation are outside this timing. Average metrics across scenes with equal scene weights. Sum registered and total frames to compute overall registration.
 
@@ -93,7 +94,7 @@ python benchmarks/evaluate.py data/eth-ready runs/eth3d --csv runs/eth3d.csv
 
 Use the [NerfBaselines half-resolution release](https://huggingface.co/datasets/nerfbaselines/nerfbaselines-data/tree/main/tanksandtemples) with undistorted cameras. The 21 archives total about 4.16 GB. Keep each scene's `sparse/{images.bin,cameras.bin}` and `images_2/` folders together. We checked the SHA-256 hashes of all 42 camera and pose files against [FastMap's references](https://huggingface.co/datasets/whc/fastmap_sfm/tree/d8253c18abfd0fd73d95ec089d3f7ecdb0df2bf7/ground_truths). All matched.
 
-This suite runs all 7,467 views with known calibration. The [FlashSfM reference](https://github.com/harryzhangzhx/FlashSfM/blob/main/benchmarks/sfm/data.py) also evaluates raw photos with unknown distortion. Our pipeline computes features and matches directly from the JPEGs and uses no published feature database.
+This suite runs all 7,467 views with known calibration. Our pipeline computes features and matches directly from the JPEGs and uses no published feature database.
 
 ```bash
 mkdir -p data/tnt
@@ -131,6 +132,8 @@ The [published tables](results/README.md) and coverage chart can also be regener
 
 ```bash
 python benchmarks/report.py > measurements.md
+python benchmarks/baselines.py > scan-comparison.md
+python benchmarks/baselines.py --views > views-comparison.md
 python benchmarks/coverage_plot.py benchmarks/results/geometry.csv docs/images/coverage.svg
 ```
 
@@ -138,7 +141,19 @@ To render the cover, the example clouds and the offline inspector from your reco
 
 ```bash
 python tools/render.py runs/views docs/images --inspector runs/inspector.html
+python tools/trajectories.py runs/views docs/images
 python tools/render.py runs docs/images --gallery
 ```
 
 The figure scripts render RGB and geometric evidence from the measured point clouds. The cover uses three bands of one Garden view. The inspector opens with a tighter spatial crop and allows the outer points to be revealed. The numbers always refer to the original reconstruction.
+
+The two comparison figures require the [Lato](https://fonts.google.com/specimen/Lato) Regular and Bold fonts. After preparing the [reference outputs](reference/README.md), render them with
+
+```bash
+python tools/compare_views.py runs/views runs/compare docs/images/views-comparison.webp
+python benchmarks/compare_clouds.py data/scan runs/scan runs/reference data/scannetpp docs/images/scan-comparison.webp
+```
+
+The Kitchen matching job for COLMAP and GLOMAP stopped after 32 of 36 blocks. We resumed matching from a copy of the database and verified that all 38,781 image pairs had entries in the matches and two-view geometry tables. The two Mip-NeRF 360 examples report only camera poses and point counts. All timing comparisons use the five complete ScanNet++ runs.
+
+The Garden and Kitchen panels align each baseline to the SpanSfM camera centres. Every reconstruction keeps its own point colours. The ScanNet++ panels use the same alignment as the point metrics and colour each predicted point by its distance to the nearest laser mesh vertex. Each row shares one camera, crop and point radius. Cropping affects only the illustrations.

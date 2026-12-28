@@ -1,11 +1,11 @@
 SpanSfM
 
-This distribution contains the reconstruction code, evaluation utilities
-and measurements. FlashSfM inspired the choice of benchmark scenes and the
-relative-pose evaluation. See benchmarks/README.md for data sources.
+This distribution contains reconstruction code, evaluation utilities
+and measurements. See benchmarks/README.md for dataset sources and
+benchmarks/reference/README.md for the baseline implementations.
 
-The source license covers the project code. External dependencies and datasets
-remain subject to their own licenses and terms. The example figures show
-reconstructions derived from Mip-NeRF 360, ETH3D and Tanks and Temples.
-The original photographs, reference models and third-party binaries are
-excluded from this distribution.
+The source license covers project code. External software and datasets
+remain subject to their own licenses and terms. Figures show SpanSfM
+and baseline estimates on Mip-NeRF 360, ETH3D, Tanks and Temples and
+ScanNet++. We exclude photographs, scans, camera files, reconstructed
+3D models and third-party binaries from the distribution.
