@@ -11,18 +11,17 @@
 </p>
 
 <p align="center">
-  <a href="docs/images/garden.webp">
+  <a href="docs/images/scenes-stills.webp">
     <picture>
-      <source media="(max-width: 550px)" srcset="docs/images/garden-mobile.webp">
+      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/images/garden-mobile.webp">
       <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/garden.webp">
-      <img src="docs/images/garden-orbit.webp" width="100%" alt="Two views of Garden. The first shows the full reconstruction. In the second, gold rays connect a 3D landmark to the 13 cameras that observed it.">
+      <source media="(max-width: 600px)" srcset="docs/images/scenes-mobile.webp">
+      <img src="docs/images/scenes.webp" width="100%" alt="Garden, Kitchen, Flowers, Bonsai, Truck and Counter. Each reconstruction is paired with a view of one feature track. Open all six stills.">
     </picture>
   </a>
-  <br>
-  <sub><b>Garden</b> · 185 views · 277,212 points · 2.18 s (A100)</sub>
 </p>
 
-**SpanSfM** recovers camera poses and a colored point cloud from overlapping photos and known intrinsics. It triangulates feature tracks, then reuses depth estimates from pose refinement to fill gaps. In Garden, the gold rays trace one landmark back to its 13 observations.
+**SpanSfM** recovers camera poses and a colored point cloud from overlapping photos and known intrinsics. It triangulates feature tracks, then reuses depth estimates from pose refinement to fill gaps. In each scene, gold rays connect one 3D point to the cameras that observed it.
 
 ## Quick start
 

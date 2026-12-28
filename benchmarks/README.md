@@ -146,15 +146,17 @@ To render the cover, the example clouds and the offline inspector from your reco
 ```bash
 python tools/render.py runs/views docs/images --inspector runs/inspector.html
 python tools/trajectories.py runs/views docs/images
-python tools/teaser.py runs/views/garden/cloud.npz docs/images --track 2807
+python tools/teaser.py runs/views docs/images
 python tools/render.py runs docs/images --gallery
 ```
 
 The figure scripts render RGB and geometric evidence from the measured point clouds. The cover uses three bands of one Garden view. The inspector opens with a tighter spatial crop and allows the outer points to be revealed. The numbers always refer to the original reconstruction.
 
-The Garden animation renders both panels from the same moving viewpoint. The first panel shows the full cloud in RGB. The second uses brighter cyan for longer tracks, on a logarithmic scale from 2 to 20 observations. Gold rays connect one landmark to its observing cameras. Track 2807 has 13 observations in the published run. Track IDs depend on the reconstruction. Use another sparse index with `--track` for a different run.
+The README carousel alternates outdoor and indoor scenes. Both panels share one moving viewpoint. The first shows the full cloud in RGB. The second uses brighter cyan for longer tracks, on a logarithmic scale from 2 to 20 observations. Gold rays connect one landmark to every camera that observed it.
 
-The two comparison figures require the [Lato](https://fonts.google.com/specimen/Lato) Regular and Bold fonts. After preparing the [reference outputs](reference/README.md), render them with
+Each scene needs `cloud.npz` and `stats.json` from the same run. Captions report the original point count before cropping. The landmark IDs in [teaser.py](../tools/teaser.py) refer to the published runs. For new runs, choose a visible sparse landmark in each scene and update its ID in `SCENES`.
+
+The carousel and both comparison figures use the [Lato](https://fonts.google.com/specimen/Lato) Regular and Bold fonts. After preparing the [reference outputs](reference/README.md), render the comparisons with
 
 ```bash
 python tools/compare_views.py runs/views runs/compare docs/images/views-comparison.webp
