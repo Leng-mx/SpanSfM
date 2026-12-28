@@ -35,8 +35,19 @@ def unit(v):
     return v / np.linalg.norm(v)
 
 
-def cameras(draw, project, centers, rotations, K, radius, frame_ids, palette=PAPER):
-    """Show all registered centers, thinning only the wireframes in screen space."""
+def cameras(
+    draw,
+    project,
+    centers,
+    rotations,
+    K,
+    radius,
+    frame_ids,
+    palette=PAPER,
+    *,
+    wireframes=None,
+):
+    """Show all registered centers. A fixed wireframe subset avoids popping during motion."""
     u, v = K[0, 2] / K[0, 0], K[1, 2] / K[1, 1]
     plane = np.array([[-u, -v, 1], [u, -v, 1], [u, v, 1], [-u, v, 1]]) * (
         0.138 * radius
@@ -65,7 +76,10 @@ def cameras(draw, project, centers, rotations, K, radius, frame_ids, palette=PAP
         ):
             draw.line([tuple(xy[i - 1]), (x, y)], (*color, 190), width=3)
         draw.ellipse((x - 4, y - 4, x + 4, y + 4), (*color, 235))
-        if (
+        if wireframes is not None:
+            if i not in wireframes:
+                continue
+        elif (
             shown
             and np.linalg.norm(xy[shown] - xy[i], axis=1).min() < 0.073 * 2 * WIDTH
         ):

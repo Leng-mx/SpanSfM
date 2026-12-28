@@ -146,10 +146,13 @@ To render the cover, the example clouds and the offline inspector from your reco
 ```bash
 python tools/render.py runs/views docs/images --inspector runs/inspector.html
 python tools/trajectories.py runs/views docs/images
+python tools/teaser.py runs/views/garden/cloud.npz docs/images --track 2807
 python tools/render.py runs docs/images --gallery
 ```
 
 The figure scripts render RGB and geometric evidence from the measured point clouds. The cover uses three bands of one Garden view. The inspector opens with a tighter spatial crop and allows the outer points to be revealed. The numbers always refer to the original reconstruction.
+
+The Garden animation renders both panels from the same moving viewpoint. The first panel shows the full cloud in RGB. The second uses brighter cyan for longer tracks, on a logarithmic scale from 2 to 20 observations. Gold rays connect one landmark to its observing cameras. Track 2807 has 13 observations in the published run. Track IDs depend on the reconstruction. Use another sparse index with `--track` for a different run.
 
 The two comparison figures require the [Lato](https://fonts.google.com/specimen/Lato) Regular and Bold fonts. After preparing the [reference outputs](reference/README.md), render them with
 

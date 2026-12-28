@@ -1,31 +1,89 @@
-# SpanSfM
+<h1 align="center"><img src="docs/images/mark.svg" width="46" alt=""> SpanSfM</h1>
 
-**GPU structure from motion for calibrated photographs.** SpanSfM estimates camera poses and builds a colored point cloud from overlapping photos. It triangulates feature tracks, then reuses the depth estimates from pose refinement to fill gaps between those tracks.
+<p align="center">
+  <strong>GPU Structure from Motion for Calibrated Photographs</strong>
+</p>
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="docs/method.md">Method</a> &nbsp;·&nbsp;
+  <a href="#benchmarks">Results</a> &nbsp;·&nbsp;
+  <a href="#citation">Citation</a>
+</p>
 
-[Quick start](#quick-start) · [Baseline comparisons](#baseline-comparisons) · [Method](docs/method.md) · [All measurements](benchmarks/results/README.md) · [Reproduce](benchmarks/README.md) · [Citation](#citation)
+<p align="center">
+  <a href="docs/images/garden.webp">
+    <picture>
+      <source media="(max-width: 550px)" srcset="docs/images/garden-mobile.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/garden.webp">
+      <img src="docs/images/garden-orbit.webp" width="100%" alt="Two views of Garden. The first shows the full reconstruction. In the second, gold rays connect a 3D landmark to the 13 cameras that observed it.">
+    </picture>
+  </a>
+  <br>
+  <sub><b>Garden</b> · 185 views · 277,212 points · 2.18 s (A100)</sub>
+</p>
 
-![Garden and Kitchen reconstructions with estimated camera paths in capture order](docs/images/paths.webp)
-
-*Garden (185 cameras) and Kitchen (279 cameras) from Mip-NeRF 360. Dots mark estimated camera centers in filename order, from blue to orange. Wireframes show selected views.*
+**SpanSfM** recovers camera poses and a colored point cloud from overlapping photos and known intrinsics. It triangulates feature tracks, then reuses depth estimates from pose refinement to fill gaps. In Garden, the gold rays trace one landmark back to its 13 observations.
 
 ## Quick start
 
-[Build the CUDA kernels](docs/guide.md#build), name undistorted RGB JPEGs in capture order, and supply focal lengths in pixels. No initial poses, point cloud or learned weights are required.
+[Build SpanSfM](docs/guide.md#build) on Linux with an NVIDIA GPU, the CUDA toolkit and PyTorch. No pretrained weights or initial poses are required.
+
+<details>
+<summary><strong>Ubuntu setup · CUDA 12.9</strong></summary>
+
+```bash
+git clone https://github.com/Leng-mx/SpanSfM.git
+cd SpanSfM
+sudo apt-get install build-essential cmake libeigen3-dev libjpeg-dev python3-venv
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu129
+python -m pip install -r requirements.txt
+bash build.sh
+```
+
+</details>
+
+Put undistorted RGB JPEGs in `photos/`, named in capture order. Use one resolution and a shared, centered pinhole camera. Replace the example focal lengths with yours in pixels.
 
 ```bash
 python -m spansfm photos/ runs/desk --fx 1200 --fy 1198
 python tools/explore.py runs/desk -o runs/desk.html
 ```
 
-Open `runs/desk.html` locally. Drag to orbit the reconstruction, slide the divider to reveal the extra points, or switch to **Photo RGB** to inspect surface detail. [Inspector controls and COLMAP export](docs/guide.md#inspect)
+Open **`runs/desk.html`** in a browser. Drag to orbit the scene and move the divider to compare feature tracks with the full cloud. The viewer works offline.
 
-## Baseline comparisons
+[Capture guide](docs/guide.md#capture) · [Output files](docs/guide.md#reconstruct) · [COLMAP export](docs/guide.md#export-to-colmap)
 
-### Garden and Kitchen
+## Benchmarks
 
-![Matched views of Garden and Kitchen from COLMAP, GLOMAP and SpanSfM](docs/images/views-comparison.webp)
+[Evaluation protocol](benchmarks/README.md) · [All measurements](benchmarks/results/README.md) · [Baseline setup](benchmarks/reference/README.md)
 
-*Garden above, Kitchen below. Each row shares one projection, crop and point size. COLMAP and GLOMAP show sparse landmarks. SpanSfM shows tracks plus depth samples. Each method supplies its own point colors.*
+### Registration across 55 scenes
+
+![Estimated camera paths and colored point clouds for Flowers and Truck](docs/images/paths-outdoor.webp)
+
+*Flowers (left) and Truck (right). Each dot marks a recovered camera center. Colors follow filename order.*
+
+| Dataset | Complete | Registered | AUC @ 5° ↑ | Time / scene ↓ |
+|:--|--:|--:|--:|--:|
+| Mip-NeRF 360 | 7/9 | 1,935/1,940 | 96.40 | 2.17 s |
+| ETH3D DSLR | 10/25 | 796/898 | 62.91 | 1.03 s |
+| Tanks and Temples | 19/21 | 7,442/7,467 | 88.83 | 2.69 s |
+| **All 55 scenes** | **36/55** | **10,173/10,305** | **78.29** | **1.85 s** |
+
+A scene is complete when every view registers. Missing cameras score zero on all affected pairs. We time each scene from manifest loading through GPU synchronization on a shared A100.
+
+[Per-scene scores](benchmarks/results/README.md#pose-robustness) · [Timings](benchmarks/results/README.md#latency)
+
+### <a id="baseline-comparisons"></a><a id="garden-and-kitchen"></a>Mip-NeRF 360
+
+![COLMAP, GLOMAP and SpanSfM point clouds from the same viewpoint on Garden and Kitchen](docs/images/views-comparison.webp)
+
+*Garden (top) and Kitchen (bottom). Each row uses the same projection, crop and point size. COLMAP and GLOMAP show sparse landmarks. SpanSfM includes depth samples.*
+
+<details>
+<summary><strong>Camera accuracy and point counts</strong> · Garden and Kitchen</summary>
 
 | Scene | Method | Cameras | AUC 1° | AUC 5° | Tracks | Depth points |
 |---|---:|---:|---:|---:|---:|---:|
@@ -36,27 +94,27 @@ Open `runs/desk.html` locally. Drag to orbit the reconstruction, slide the divid
 | Kitchen | GLOMAP | 279/279 | 98.51 | 99.70 | 224,150 | 0 |
 | Kitchen | SpanSfM | 279/279 | 92.48 | 98.50 | 79,833 | 60,272 |
 
-All methods used the same photos and fixed intrinsics. [Pose AUC](benchmarks/README.md#metrics) · [Results CSV](benchmarks/results/views-comparison.csv) · [Reproduce](benchmarks/reference/README.md#mip-nerf-360)
+[Camera paths](docs/images/paths.webp) · [Results CSV](benchmarks/results/views-comparison.csv) · [Reproduce](benchmarks/reference/README.md#mip-nerf-360)
+
+</details>
 
 ### ScanNet++ DSLR
 
-All four methods used the same 2,673 photos and known intrinsics. Scores are means over five development scenes. Camera counts are pooled.
+All four methods used the same 2,673 calibrated photos from five development scenes. Both SpanSfM rows use the same poses. We pool camera counts and average other metrics across scenes. CD denotes Chamfer distance.
 
-| Output | Registered | AUC 5° ↑ | Points | CD ↓ | F1 at 5 cm ↑ |
-|---|---:|---:|---:|---:|---:|
+| Method | Registered | AUC @ 5° ↑ | Points | CD ↓ | F1 @ 5 cm ↑ |
+|:--|--:|--:|--:|--:|--:|
 | COLMAP | 2,673/2,673 | **95.36** | 90,797 | 16.93 cm | 66.56% |
 | GLOMAP | 2,673/2,673 | 92.95 | 76,672 | 50.50 cm | 51.70% |
 | InstantSfM | 2,668/2,673 | 93.37 | 64,078 | 16.10 cm | 62.09% |
 | SpanSfM · tracks | 2,673/2,673 | 93.45 | 34,016 | 18.12 cm | 53.66% |
 | SpanSfM · full | 2,673/2,673 | 93.45 | 135,001 | **10.88 cm** | **72.24%** |
 
-Both SpanSfM outputs come from the same run. [Chamfer distance and F1](benchmarks/baselines.md#point-clouds)
+![Five ScanNet++ scenes aligned by camera centers. Predicted points are colored by their distance to the nearest scan vertex.](docs/images/scan-comparison.webp)
 
-![Point accuracy on all five ScanNet++ scenes for the three baselines and both SpanSfM outputs](docs/images/scan-comparison.webp)
+*Teal points lie within 5 cm of a scan vertex. Orange points lie farther away. One outlying camera caused GLOMAP’s reconstruction to shrink during alignment in row four. All scores include that scene.*
 
-*Teal points lie within 5 cm of a laser mesh vertex. Orange points lie farther away. An outlying camera caused the GLOMAP alignment to contract in the fourth row. All points and cameras remain in the scores.*
-
-### Time per ScanNet++ scene
+#### Time per ScanNet++ scene
 
 | Method | Front end | Mapping | Total |
 |---|---:|---:|---:|
@@ -65,17 +123,9 @@ Both SpanSfM outputs come from the same run. [Chamfer distance and F1](benchmark
 | InstantSfM | 647.477 s | 868.166 s | 1,515.643 s |
 | SpanSfM | 1.588 s | 2.870 s | 4.458 s |
 
-The baselines use exhaustive matching at 1,752 px and include model export. SpanSfM extracts features at 448 or 640 px and matches selected pairs. Its timer stops after GPU synchronization, before export. We report one run per baseline and the median of three after warmup for SpanSfM, all on a shared host. [Hardware and stage times](benchmarks/baselines.md#timing-protocol)
+The three baselines share exhaustive matching at 1,752 px and include model export. SpanSfM extracts features at 448 or 640 px, matches selected pairs and stops timing before export. On a shared host, we timed each baseline once per scene and took the median of three runs after warmup for SpanSfM.
 
-## Registration across 55 scenes
-
-![Flowers and Truck reconstructions with recovered camera paths](docs/images/paths-outdoor.webp)
-
-*Flowers, Mip-NeRF 360, and Truck, Tanks and Temples. SpanSfM registered all 173 and 251 cameras respectively.*
-
-Across Mip-NeRF 360, ETH3D and Tanks and Temples, SpanSfM registered **10,173 of 10,305 cameras**. It registered every image in **36 of 55 scenes**. Mean time was **1.85 s** per scene on a shared A100.
-
-[Per-scene results](benchmarks/results/README.md#pose-robustness) · [Failure cases](benchmarks/results/README.md#where-poses-fail) · [Individual runs](benchmarks/results/timings.csv)
+[Metric definitions](benchmarks/README.md#metrics) · [Geometry scores](benchmarks/baselines.md#point-clouds) · [Timing protocol](benchmarks/baselines.md#timing-protocol)
 
 ## Citation
 
