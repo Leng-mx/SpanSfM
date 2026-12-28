@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use SpanSfM in your research, please cite this software."
+type: software
+title: SpanSfM
+authors:
+  - name: SpanSfM contributors
+date-released: "2026-12-28"
+repository-code: "https://github.com/Leng-mx/SpanSfM"
+license: Apache-2.0

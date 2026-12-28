@@ -10,12 +10,12 @@ Run all commands from the repository root after [building SpanSfM](../docs/guide
 
 ## Choose an experiment
 
-| Question | Inputs | Output |
+| Experiment | Inputs | Output |
 |---|---|---|
-| How do the four calibrated pipelines compare? | Five ScanNet++ scenes and [baseline runners](reference/README.md) | [Poses, geometry and stage times](baselines.md) |
-| Does depth fusion improve coverage at a fixed point budget? | Five [ScanNet++ DSLR](#scannet-dslr) scenes with laser meshes | F1, precision, recall and both directions of point distance |
-| How often does a reconstruction register every view? | Nine Mip-NeRF 360 scenes from [the 13-scene set](#thirteen-photo-sequences), [ETH3D](#eth3d-dslr) and [Tanks and Temples](#tanks-and-temples) | Camera counts, relative pose AUC and elapsed time |
-| How much changes when every eighth photo is withheld? | [Thirteen scenes](#thirteen-photo-sequences), all images and training subset | Two pose tables with identical scene names |
+| Calibrated baselines | Five ScanNet++ scenes and [baseline runners](reference/README.md) | [Poses, geometry and stage times](baselines.md) |
+| Depth fusion at equal point counts | Five [ScanNet++ DSLR](#scannet-dslr) scenes with laser meshes | F1, precision, recall and both directions of point distance |
+| Camera registration | Nine Mip-NeRF 360 scenes from [the 13-scene set](#thirteen-photo-sequences), [ETH3D](#eth3d-dslr) and [Tanks and Temples](#tanks-and-temples) | Camera counts, relative pose AUC and elapsed time |
+| Held-out views | [Thirteen scenes](#thirteen-photo-sequences), all images and training subset | Two pose tables with identical scene names |
 
 ## Thirteen photo sequences
 
@@ -58,6 +58,10 @@ python benchmarks/geometry.py data/scan runs/scan data/scannetpp --csv runs/geom
 The five sequences are `00777c41d4`, `00a231a370`, `0f69aefe3d`, `8c3169b088` and `ff17657f71`. They contain 2,673 views at 1752 × 1168. This command computes the same pose AUC as on the 13 sequences. The translation-direction error also applies to short baselines.
 
 Geometry scoring also needs `<scene>/scans/mesh_aligned_0.05.ply`. [geometry.py](geometry.py) aligns the reconstruction by registered camera centres and measures nearest-neighbour distances to mesh vertices in both directions. Chamfer distance is the sum of the two mean distances, in metres. The script reports sparse tracks, the full fused cloud and eight random subsets of that cloud averaged at the sparse point count. Precision, recall and F1 use a 5 cm threshold.
+
+![F1 at 5 cm for sparse tracks, a sample of the fused cloud with the same number of points, and the full cloud](../docs/images/coverage.svg)
+
+[Per-scene coverage and distances](results/README.md#point-coverage) · [Depth fusion](../docs/method.md#reusing-the-sweep)
 
 ## Metrics
 

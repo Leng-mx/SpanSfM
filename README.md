@@ -2,7 +2,7 @@
 
 **GPU structure from motion for calibrated photographs.** SpanSfM estimates camera poses and builds a colored point cloud from overlapping photos. It triangulates feature tracks, then reuses the depth estimates from pose refinement to fill gaps between those tracks.
 
-[Quick start](#quick-start) · [Baseline comparisons](#baseline-comparisons) · [Method](docs/method.md) · [All measurements](benchmarks/results/README.md) · [Reproduce](benchmarks/README.md)
+[Quick start](#quick-start) · [Baseline comparisons](#baseline-comparisons) · [Method](docs/method.md) · [All measurements](benchmarks/results/README.md) · [Reproduce](benchmarks/README.md) · [Citation](#citation)
 
 ![Garden and Kitchen reconstructions with estimated camera paths in capture order](docs/images/paths.webp)
 
@@ -36,11 +36,11 @@ Open `runs/desk.html` locally. Drag to orbit the reconstruction, slide the divid
 | Kitchen | GLOMAP | 279/279 | 98.51 | 99.70 | 224,150 | 0 |
 | Kitchen | SpanSfM | 279/279 | 92.48 | 98.50 | 79,833 | 60,272 |
 
-All methods used the same photos and fixed intrinsics. [Pose AUC](benchmarks/README.md#metrics) measures agreement with the dataset’s reference cameras. Higher is better. [Pose and point counts](benchmarks/results/views-comparison.csv) · [Reproduce these views](benchmarks/reference/README.md)
+All methods used the same photos and fixed intrinsics. [Pose AUC](benchmarks/README.md#metrics) · [Results CSV](benchmarks/results/views-comparison.csv) · [Reproduce](benchmarks/reference/README.md#mip-nerf-360)
 
 ### ScanNet++ DSLR
 
-We evaluated four methods on the same **2,673 photographs** with known intrinsics. These five scenes were used during development. We pool camera counts and average scores equally across scenes.
+All four methods used the same 2,673 photos and known intrinsics. Scores are means over five development scenes. Camera counts are pooled.
 
 | Output | Registered | AUC 5° ↑ | Points | CD ↓ | F1 at 5 cm ↑ |
 |---|---:|---:|---:|---:|---:|
@@ -50,11 +50,11 @@ We evaluated four methods on the same **2,673 photographs** with known intrinsic
 | SpanSfM · tracks | 2,673/2,673 | 93.45 | 34,016 | 18.12 cm | 53.66% |
 | SpanSfM · full | 2,673/2,673 | 93.45 | 135,001 | **10.88 cm** | **72.24%** |
 
-COLMAP achieved the highest pose AUC. The two SpanSfM rows use the same cameras from the same run. Adding depth samples raised mean recall from **39.04% to 60.06%**. Chamfer distance (CD) sums the two mean nearest-neighbor distances between the predicted points and the laser mesh vertices.
+Both SpanSfM outputs come from the same run. [Chamfer distance and F1](benchmarks/baselines.md#point-clouds)
 
 ![Point accuracy on all five ScanNet++ scenes for the three baselines and both SpanSfM outputs](docs/images/scan-comparison.webp)
 
-*Teal points lie within 5 cm of a laser mesh vertex. Orange points lie farther away. An outlying camera caused the GLOMAP alignment to contract in the fourth row. All points and cameras remain in the scores.* [Geometry scores by scene](benchmarks/baselines.md#point-clouds)
+*Teal points lie within 5 cm of a laser mesh vertex. Orange points lie farther away. An outlying camera caused the GLOMAP alignment to contract in the fourth row. All points and cameras remain in the scores.*
 
 ### Time per ScanNet++ scene
 
@@ -65,13 +65,7 @@ COLMAP achieved the highest pose AUC. The two SpanSfM rows use the same cameras 
 | InstantSfM | 647.477 s | 868.166 s | 1,515.643 s |
 | SpanSfM | 1.588 s | 2.870 s | 4.458 s |
 
-**Timing differs across pipelines.** All runs shared the host. The baselines used one exhaustive matching pass at full resolution (1,752 px) and timed through model export. COLMAP and GLOMAP ran mapping on CPU. InstantSfM used the GPU. SpanSfM selected pairs, detected features at 448 or 640 px and stopped the clock after GPU synchronization, before export. We report one run per baseline and the median of three after warmup for SpanSfM. [Extraction, matching, hardware and timing boundaries](benchmarks/baselines.md#timing-protocol)
-
-## Does coverage improve at a fixed point count?
-
-![F1 at 5 cm on five ScanNet++ scenes, comparing sparse tracks with two samples of the fused cloud](docs/images/coverage.svg)
-
-Sampling the full cloud down to the sparse point count still improves mean F1 by **9.68 percentage points**. The middle column averages eight draws per scene. All three sets use the same alignment. [Point counts and distances](benchmarks/results/README.md#point-coverage) · [How fusion works](docs/method.md#reusing-the-sweep)
+The baselines use exhaustive matching at 1,752 px and include model export. SpanSfM extracts features at 448 or 640 px and matches selected pairs. Its timer stops after GPU synchronization, before export. We report one run per baseline and the median of three after warmup for SpanSfM, all on a shared host. [Hardware and stage times](benchmarks/baselines.md#timing-protocol)
 
 ## Registration across 55 scenes
 
@@ -81,11 +75,18 @@ Sampling the full cloud down to the sparse point count still improves mean F1 by
 
 Across Mip-NeRF 360, ETH3D and Tanks and Temples, SpanSfM registered **10,173 of 10,305 cameras**. It registered every image in **36 of 55 scenes**. Mean time was **1.85 s** per scene on a shared A100.
 
-| Scene | Registered | AUC 5° on registered pairs | AUC 5° on all pairs |
-|---|---:|---:|---:|
-| Botanical Garden | 7 / 30 | 98.23 | 4.74 |
-| Exhibition Hall | 68 / 68 | 23.88 | 23.88 |
+[Per-scene results](benchmarks/results/README.md#pose-robustness) · [Failure cases](benchmarks/results/README.md#where-poses-fail) · [Individual runs](benchmarks/results/timings.csv)
 
-In Botanical Garden only 21 of 435 pairs survived. In Exhibition Hall every camera registered, but many relative poses were inaccurate. [All scenes and failure cases](benchmarks/results/README.md#pose-robustness) · [Individual runs](benchmarks/results/timings.csv)
+## Citation
 
-[Apache 2.0](LICENSE) · [Data sources and notices](NOTICE)
+```bibtex
+@misc{spansfm2026,
+  author       = {{SpanSfM contributors}},
+  title        = {{SpanSfM}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Leng-mx/SpanSfM}},
+  note         = {Computer software}
+}
+```
+
+[CITATION.cff](CITATION.cff) · [Apache 2.0](LICENSE) · [Data sources and notices](NOTICE)
