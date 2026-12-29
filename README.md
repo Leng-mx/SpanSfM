@@ -125,7 +125,7 @@ All four methods used the same 2,673 calibrated photos from five development sce
 
 ![Five ScanNet++ scenes aligned by camera centers. Predicted points are colored by their distance to the nearest scan vertex.](docs/images/scan-comparison.webp)
 
-*Teal points lie within 5 cm of a scan vertex. Orange points lie farther away. One outlying camera caused GLOMAP’s reconstruction to shrink during alignment in row four. All scores include that scene.*
+*An outlying camera shrank GLOMAP’s reconstruction of the amber bathroom during alignment. We show that cloud at 200× magnification. Colors and scores use the original alignment.*
 
 #### Time per ScanNet++ scene
 

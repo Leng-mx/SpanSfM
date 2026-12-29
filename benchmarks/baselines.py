@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from report import average, cameras, read, table
+from report import SCAN_NAMES, average, cameras, read, table
 
 METHODS = {
     "colmap": "COLMAP",
@@ -14,7 +14,7 @@ METHODS = {
     "instant": "InstantSfM",
     "spansfm": "SpanSfM",
 }
-SCENES = ("00777c41d4", "00a231a370", "0f69aefe3d", "8c3169b088", "ff17657f71")
+SCENES = tuple(SCAN_NAMES)
 VIEW_SCENES = ("garden", "kitchen")
 VIEW_METHODS = ("colmap", "glomap", "spansfm")
 RESULTS = Path(__file__).with_name("results")
@@ -275,7 +275,9 @@ def report(dest):
     if prefix:
         print(
             "![Five aligned reconstructions per scene, colored by distance to the laser scan](../docs/images/scan-comparison.webp)\n\n"
-            "Each row uses a common projection, crop and point size. Teal points fall within 5 cm of a scan vertex and orange points lie farther away. The plot shows predictions only. Scores use uncropped clouds.\n"
+            "Teal points lie within 5 cm of a scan vertex. Orange points lie farther away. "
+            "Each row shares a viewpoint and scale except for the labeled 200× detail. "
+            "Magnification affects only the display. Colors and scores use the original alignment.\n"
         )
     outlier = next(
         r for r in poses if r["method"] == "glomap" and r["scene"] == "8c3169b088"
@@ -286,7 +288,7 @@ def report(dest):
         if r["method"] == "glomap" and r["scene"] == outlier["scene"]
     )
     print(
-        f"On `8c3169b088`, GLOMAP registered {cameras([outlier])} cameras. The median "
+        f"In the {SCAN_NAMES[outlier['scene']].lower()}, GLOMAP registered {cameras([outlier])} cameras. The median "
         f"camera error after alignment was {float(outlier['median_camera_error_m']):.3f} m "
         f"and F1 was {f1:.2%}. The fit retains outlying cameras and the averages include this scene.\n"
     )
@@ -298,7 +300,7 @@ def report(dest):
         ["Scene", "COLMAP", "GLOMAP", "InstantSfM", "SpanSfM tracks", "SpanSfM full"],
         [
             [
-                f"`{s}`",
+                SCAN_NAMES[s],
                 *(f"{scores[s, m, 'tracks']:.2%}" for m in METHODS),
                 f"{scores[s, 'spansfm', 'fused']:.2%}",
             ]

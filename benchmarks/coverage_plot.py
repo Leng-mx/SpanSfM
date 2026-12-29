@@ -6,6 +6,8 @@ from html import escape
 from pathlib import Path
 from statistics import mean
 
+from report import SCAN_NAMES
+
 INK = "#172d36"
 GRAY = "#5d6b6d"
 RUST = "#b93e22"
@@ -73,7 +75,7 @@ def svg(data):
         last = i == len(data) - 1
         y = 98 + i * 46 + last * 8
         weight = 700 if last else 400
-        text(28, y + 7, name, weight=weight)
+        text(28, y + 7, SCAN_NAMES.get(name, name), weight=weight)
         out.append(
             f'<path d="M{x(min(values))} {y}H{x(max(values))}" stroke="#c3b6a8" stroke-width="3"/>'
         )

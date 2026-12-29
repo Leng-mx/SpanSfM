@@ -29,19 +29,19 @@ We fit a similarity transform to registered camera centres and use every point a
 
 ![Five aligned reconstructions per scene, colored by distance to the laser scan](../docs/images/scan-comparison.webp)
 
-Each row uses a common projection, crop and point size. Teal points fall within 5 cm of a scan vertex and orange points lie farther away. The plot shows predictions only. Scores use uncropped clouds.
+Teal points lie within 5 cm of a scan vertex. Orange points lie farther away. Each row shares a viewpoint and scale except for the labeled 200× detail. Magnification affects only the display. Colors and scores use the original alignment.
 
-On `8c3169b088`, GLOMAP registered 430/430 cameras. The median camera error after alignment was 0.662 m and F1 was 0.00%. The fit retains outlying cameras and the averages include this scene.
+In the amber bathroom, GLOMAP registered 430/430 cameras. The median camera error after alignment was 0.662 m and F1 was 0.00%. The fit retains outlying cameras and the averages include this scene.
 
 ### F1 by scene at 5 cm
 
 | Scene | COLMAP | GLOMAP | InstantSfM | SpanSfM tracks | SpanSfM full |
 |---|---:|---:|---:|---:|---:|
-| `00777c41d4` | 57.58% | 56.20% | 53.30% | 38.88% | 68.06% |
-| `00a231a370` | 64.29% | 61.89% | 60.18% | 55.54% | 69.00% |
-| `0f69aefe3d` | 77.00% | 76.17% | 72.96% | 64.55% | 79.82% |
-| `8c3169b088` | 68.08% | 0.00% | 62.06% | 52.78% | 64.71% |
-| `ff17657f71` | 65.88% | 64.22% | 61.94% | 56.55% | 79.62% |
+| Workshop | 57.58% | 56.20% | 53.30% | 38.88% | 68.06% |
+| Bedroom | 64.29% | 61.89% | 60.18% | 55.54% | 69.00% |
+| White bathroom | 77.00% | 76.17% | 72.96% | 64.55% | 79.82% |
+| Amber bathroom | 68.08% | 0.00% | 62.06% | 52.78% | 64.71% |
+| Kitchen | 65.88% | 64.22% | 61.94% | 56.55% | 79.62% |
 
 ## Timing protocol
 

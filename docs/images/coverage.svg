@@ -23,7 +23,7 @@
 <circle cx="991" cy="33" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
 <text x="1026" y="40" text-anchor="middle" fill="#b93e22" font-weight="600" font-size="18">Full</text>
 <text x="893" y="64" text-anchor="middle" fill="#5d6b6d" font-weight="400" font-size="15">Same count</text>
-<text x="28" y="105" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">00777c41d4</text>
+<text x="28" y="105" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">Workshop</text>
 <path d="M240.78 98H532.65" stroke="#c3b6a8" stroke-width="3"/>
 <circle cx="240.78" cy="98" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
 <text x="798" y="105" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">38.88</text>
@@ -31,7 +31,7 @@
 <text x="930" y="105" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">51.46</text>
 <circle cx="532.65" cy="98" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
 <text x="1048" y="105" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">68.06</text>
-<text x="28" y="151" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">00a231a370</text>
+<text x="28" y="151" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">Bedroom</text>
 <path d="M407.45 144H541.96" stroke="#c3b6a8" stroke-width="3"/>
 <circle cx="407.45" cy="144" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
 <text x="798" y="151" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">55.54</text>
@@ -39,7 +39,7 @@
 <text x="930" y="151" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">64.77</text>
 <circle cx="541.96" cy="144" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
 <text x="1048" y="151" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">69.00</text>
-<text x="28" y="197" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">0f69aefe3d</text>
+<text x="28" y="197" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">White bathroom</text>
 <path d="M497.49 190H650.16" stroke="#c3b6a8" stroke-width="3"/>
 <circle cx="497.49" cy="190" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
 <text x="798" y="197" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">64.55</text>
@@ -47,7 +47,7 @@
 <text x="930" y="197" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">73.24</text>
 <circle cx="650.16" cy="190" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
 <text x="1048" y="197" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">79.82</text>
-<text x="28" y="243" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">8c3169b088</text>
+<text x="28" y="243" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">Amber bathroom</text>
 <path d="M379.83 236H499.07" stroke="#c3b6a8" stroke-width="3"/>
 <circle cx="379.83" cy="236" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
 <text x="798" y="243" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">52.78</text>
@@ -55,7 +55,7 @@
 <text x="930" y="243" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">54.53</text>
 <circle cx="499.07" cy="236" r="5.6" fill="#b93e22" stroke="#b93e22" stroke-width="2.4"/>
 <text x="1048" y="243" text-anchor="end" fill="#b93e22" font-weight="400" font-size="19">64.71</text>
-<text x="28" y="289" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">ff17657f71</text>
+<text x="28" y="289" text-anchor="start" fill="#172d36" font-weight="400" font-size="19">Kitchen</text>
 <path d="M417.55 282H648.22" stroke="#c3b6a8" stroke-width="3"/>
 <circle cx="417.55" cy="282" r="5.6" fill="#172d36" stroke="#172d36" stroke-width="2.4"/>
 <text x="798" y="289" text-anchor="end" fill="#172d36" font-weight="400" font-size="19">56.55</text>

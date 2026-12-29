@@ -6,6 +6,15 @@ import json
 from pathlib import Path
 from statistics import mean, median
 
+# Descriptive labels for the five ScanNet++ scenes. CSVs retain the dataset IDs.
+SCAN_NAMES = {
+    "00777c41d4": "Workshop",
+    "00a231a370": "Bedroom",
+    "0f69aefe3d": "White bathroom",
+    "8c3169b088": "Amber bathroom",
+    "ff17657f71": "Kitchen",
+}
+
 SUITES = {
     "views": "All views · 13 scenes",
     "train-only": "Training split · 13 scenes",
@@ -147,7 +156,7 @@ def coverage(geometry):
             raise ValueError(f"Point counts differ in {scene}")
         comparison.append(
             [
-                f"`{scene}`",
+                SCAN_NAMES.get(scene, f"`{scene}`"),
                 *(f"{float(rows[k]['f1_5cm']):.2%}" for k in kinds),
                 *(f"{100 * float(rows[k]['cd_m']):.2f}" for k in kinds),
             ]
@@ -269,7 +278,7 @@ def details(suites):
         for r in group:
             rows.append(
                 [
-                    f"`{r['scene']}`",
+                    SCAN_NAMES.get(r["scene"], f"`{r['scene']}`"),
                     cameras([r]),
                     f"{float(r['auc1']):.2f}",
                     f"{float(r['auc5']):.2f}",

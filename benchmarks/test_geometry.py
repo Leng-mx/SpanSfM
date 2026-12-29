@@ -3,11 +3,32 @@
 import unittest
 
 import numpy as np
+from compare_clouds import detail_view
 from geometry import align, distances
 from scipy.spatial import cKDTree
 
 
 class GeometryTests(unittest.TestCase):
+    def test_normal_projection_keeps_row_scale_and_offset(self):
+        u = np.linspace(-0.4, 0.2, 200)
+        v = 0.3 * u
+        x, y, zoom = detail_view(u, v)
+        self.assertEqual(zoom, 1)
+        np.testing.assert_array_equal(x, u)
+        np.testing.assert_array_equal(y, v)
+
+    def test_collapsed_projection_is_magnified_isotropically(self):
+        # A distant point should not prevent inspection of the main cluster.
+        u = np.r_[np.linspace(0.044, 0.047, 1000), 1.8]
+        v = 0.5 * u - 0.048
+        uv = np.column_stack([u, v])
+        x, y, zoom = detail_view(u, v)
+        self.assertEqual(zoom, 200)
+        np.testing.assert_allclose(
+            np.column_stack([x, y]), (uv - np.median(uv, 0)) * zoom
+        )
+        np.testing.assert_array_equal(np.column_stack([u, v]), uv)
+
     def test_alignment_uses_camera_centres(self):
         rng = np.random.default_rng(70)
         cameras = rng.normal(size=(12, 3))

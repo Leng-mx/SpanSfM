@@ -55,7 +55,17 @@ python benchmarks/evaluate.py data/scan runs/scan --csv runs/scannetpp.csv
 python benchmarks/geometry.py data/scan runs/scan data/scannetpp --csv runs/geometry.csv
 ```
 
-The five sequences are `00777c41d4`, `00a231a370`, `0f69aefe3d`, `8c3169b088` and `ff17657f71`. They contain 2,673 views at 1752 × 1168. This command computes the same pose AUC as on the 13 sequences. The translation-direction error also applies to short baselines.
+The five sequences contain 2,673 views at 1752 × 1168. Figures and tables use descriptive room names. Input folders and CSVs use the ScanNet++ IDs.
+
+| Room | ScanNet++ ID | Views |
+|:--|:--|--:|
+| Workshop | `00777c41d4` | 261 |
+| Bedroom | `00a231a370` | 795 |
+| White bathroom | `0f69aefe3d` | 831 |
+| Amber bathroom | `8c3169b088` | 430 |
+| Kitchen | `ff17657f71` | 356 |
+
+The evaluation uses the same pose AUC as on the 13 sequences. The translation-direction error also applies to short baselines.
 
 Geometry scoring also needs `<scene>/scans/mesh_aligned_0.05.ply`. [geometry.py](geometry.py) aligns the reconstruction by registered camera centres and measures nearest-neighbour distances to mesh vertices in both directions. Chamfer distance is the sum of the two mean distances, in metres. The script reports sparse tracks, the full fused cloud and eight random subsets of that cloud averaged at the sparse point count. Precision, recall and F1 use a 5 cm threshold.
 
