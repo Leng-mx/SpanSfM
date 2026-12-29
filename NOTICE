@@ -7,5 +7,10 @@ benchmarks/reference/README.md for the baseline implementations.
 The source license covers project code. External software and datasets
 remain subject to their own licenses and terms. Figures show SpanSfM
 and baseline estimates on Mip-NeRF 360, ETH3D, Tanks and Temples and
-ScanNet++. We exclude photographs, scans, camera files, reconstructed
+ScanNet++. The novel view synthesis benchmark also reports results
+on Deep Blending. Its example images are InstantGS renders of Bicycle
+and Kitchen from Mip-NeRF 360. See benchmarks/results/instantgs/README.md
+for the renderer revision and data sources.
+
+We exclude source photographs, scans, camera files, reconstructed
 3D models and third-party binaries from the distribution.

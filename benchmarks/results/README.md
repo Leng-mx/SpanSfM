@@ -1,6 +1,6 @@
 # SpanSfM measurements
 
-[Point coverage](#point-coverage) · [Pose robustness](#pose-robustness) · [Latency](#latency) · [Scene details](#scene-details) · [Reproduce](../README.md)
+[InstantGS](instantgs/README.md) · [Point coverage](#point-coverage) · [Pose robustness](#pose-robustness) · [Latency](#latency) · [Scene details](#scene-details) · [Reproduce](../README.md)
 
 ## Point coverage
 

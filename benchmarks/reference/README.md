@@ -47,7 +47,7 @@ python benchmarks/baselines.py --score-views data/views runs/views runs/compare 
 
 ## InstantSfM environment
 
-Only ScanNet++ needs [InstantSfM](https://github.com/cre185/InstantSfM/tree/d3e599e1a42b4c5a806a84d9f383e1005d25f61b). Install the CUDA 12.9 toolkit with `nvcc` on `PATH`, Git, a C++ compiler, Python development headers and SuiteSparse development files (`libsuitesparse-dev` on Ubuntu). The commands pin the mapper dependencies separately from its optional training and visualization tools. BAE builds against the installed PyTorch with cuDSS disabled.
+The ScanNet++ and [InstantGS](../results/instantgs/README.md) comparisons use [InstantSfM](https://github.com/cre185/InstantSfM/tree/d3e599e1a42b4c5a806a84d9f383e1005d25f61b). Install the CUDA 12.9 toolkit with `nvcc` on `PATH`, Git, a C++ compiler, Python development headers and SuiteSparse development files (`libsuitesparse-dev` on Ubuntu). The commands pin the mapper dependencies separately from its optional training and visualization tools. BAE builds against the installed PyTorch with cuDSS disabled.
 
 ```bash
 python3.13 -m venv runs/env/instant

@@ -15,6 +15,7 @@ Run all commands from the repository root after [building SpanSfM](../docs/guide
 | Calibrated baselines | Five ScanNet++ scenes and [baseline runners](reference/README.md) | [Poses, geometry and stage times](baselines.md) |
 | Depth fusion at equal point counts | Five [ScanNet++ DSLR](#scannet-dslr) scenes with laser meshes | F1, precision, recall and both directions of point distance |
 | Camera registration | Nine Mip-NeRF 360 scenes from [the 13-scene set](#thirteen-photo-sequences), [ETH3D](#eth3d-dslr) and [Tanks and Temples](#tanks-and-temples) | Camera counts, relative pose AUC and elapsed time |
+| Novel view synthesis | [InstantGS with five SfM inputs](results/instantgs/README.md) | PSNR, SSIM, LPIPS and stage times across 13 scenes |
 | Held-out views | [Thirteen scenes](#thirteen-photo-sequences), all images and training subset | Two pose tables with identical scene names |
 
 ## Thirteen photo sequences
@@ -36,7 +37,7 @@ python benchmarks/evaluate.py data/views runs/views --csv runs/views.csv
 
 Use an empty output path for each run. Add `--scenes flowers garden` to the preparation command for a subset. JPEGs are linked by default. Add `--copy` to isolate them. Images retain their original bytes and dimensions. Focal lengths are scaled on each axis from calibration dimensions to decoded image dimensions. Pixel centres start at (0, 0).
 
-Pose evaluation uses all 2,980 frames in filename order. To reproduce the training split, exclude indices 0, 8, 16, … in every scene. This withholds 378 views for downstream synthesis. Reconstruction and pose scoring use the remaining 2,602 views.
+Pose evaluation uses all 2,980 frames in filename order. To reproduce the training split, exclude indices 0, 8, 16, … in every scene. This withholds 378 views for [InstantGS evaluation](results/instantgs/README.md#evaluation-protocol). Reconstruction and pose scoring use the remaining 2,602 views.
 
 ```bash
 python tools/prepare.py data/raw data/train-only --holdout

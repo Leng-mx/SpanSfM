@@ -7,6 +7,7 @@
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Results</a> &nbsp;·&nbsp;
+  <a href="#novel-views-with-instantgs">InstantGS</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
 
@@ -110,6 +111,32 @@ A scene is complete when every view registers. Missing cameras score zero on all
 [Camera paths](docs/images/paths.webp) · [Results CSV](benchmarks/results/views-comparison.csv) · [Reproduce](benchmarks/reference/README.md#mip-nerf-360)
 
 </details>
+
+### Novel views with InstantGS
+
+We trained [InstantGS](https://github.com/jonggul2/InstantGS) from each SfM reconstruction and evaluated the same **378 held-out views across 13 scenes**. We withheld every eighth image before feature extraction.
+
+[![PSNR, SSIM and LPIPS versus the sum of SfM and InstantGS times. All five inputs use the same trainer.](docs/images/instantgs-comparison.svg)](docs/images/instantgs-comparison.svg)
+
+*Each point averages 13 scenes. Better scores appear higher, with LPIPS decreasing upward. The two SpanSfM inputs nearly overlap.*
+
+| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| COLMAP | 2,601/2,602 | **25.83** | **0.7988** | **0.2338** | 722.79 | 4.52 | 727.30 |
+| GLOMAP | 2,602/2,602 | 24.60 | 0.7575 | 0.2767 | 593.72 | 4.73 | 598.45 |
+| InstantSfM | 2,601/2,602 | 23.61 | 0.7280 | 0.2944 | 590.61 | 4.95 | 595.56 |
+| SpanSfM · tracks | 2,590/2,602 | 24.97 | 0.7524 | 0.2505 | 1.94 | 4.14 | 6.08 |
+| SpanSfM · full | 2,590/2,602 | 24.98 | 0.7538 | 0.2470 | 1.94 | 4.35 | 6.29 |
+
+**Timing.** GS includes setup and optimization. The sum combines separately timed stages on shared A100s. The baselines use exhaustive matching. SpanSfM uses selected pairs and reuses one reconstruction for both rows. [Timing protocol](benchmarks/results/instantgs/README.md#timing)
+
+COLMAP leads on all three quality metrics overall. GLOMAP leads on Mip-NeRF 360. On Deep Blending, SpanSfM tracks has the highest PSNR and SSIM, and the full cloud has the lowest LPIPS.
+
+[**Compare by dataset**](benchmarks/results/instantgs/README.md#quality-by-dataset) · [Alignment sensitivity](benchmarks/results/instantgs/README.md#alignment-sensitivity) · [Per-scene CSV](benchmarks/results/instantgs/scenes.csv) · [Excel workbook](benchmarks/results/instantgs/SpanSfM-InstantGS.xlsx)
+
+[![InstantGS renders of Bicycle and Kitchen from COLMAP, GLOMAP, InstantSfM and SpanSfM. Matching detail crops show wheel spokes and the yellow loader’s linkage.](docs/images/instantgs-views.webp)](docs/images/instantgs-views.webp)
+
+*Bicycle and Kitchen, Mip-NeRF 360. Each row shows the same target view. The strips enlarge the outlined regions 3×. SpanSfM uses the full cloud.*
 
 ### ScanNet++ DSLR
 
