@@ -5,7 +5,7 @@
 </p>
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
-  <a href="docs/method.md">Method</a> &nbsp;·&nbsp;
+  <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Results</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
@@ -21,7 +21,7 @@
   </a>
 </p>
 
-**SpanSfM** recovers camera poses and a colored point cloud from overlapping photos and known intrinsics. It triangulates feature tracks, then reuses depth estimates from pose refinement to fill gaps. In each scene, gold rays connect one 3D point to the cameras that observed it.
+**SpanSfM** recovers camera poses and a colored point cloud from overlapping photos and known intrinsics. In each scene above, gold rays connect one 3D point to the cameras that observed it.
 
 ## Quick start
 
@@ -53,6 +53,20 @@ python tools/explore.py runs/desk -o runs/desk.html
 Open **`runs/desk.html`** in a browser. Drag to orbit the scene and move the divider to compare feature tracks with the full cloud. The viewer works offline.
 
 [Capture guide](docs/guide.md#capture) · [Output files](docs/guide.md#reconstruct) · [COLMAP export](docs/guide.md#export-to-colmap)
+
+## Method
+
+**One plane sweep serves both pose refinement and point recovery.** A patch on the table rim below can be hard to match precisely along the edge, yet several views can still agree on its depth.
+
+![Garden from one viewpoint. Sparse tracks appear on the left, added depth samples in orange in the middle, and the combined cloud in color on the right.](docs/images/cover.webp)
+
+*Garden. Depth fusion adds 180,577 points (orange) to 96,635 sparse landmarks (dark blue). The right side shows the combined cloud in color.*
+
+1. **Register cameras.** SpanSfM links SIFT matches into tracks and adds cameras incrementally. Bundle adjustment jointly refines camera poses and 3D landmarks.
+2. **Refine poses.** A GPU plane sweep tests 64 depths per grid location. The strongest candidates guide patch matching for pose refinement. SpanSfM keeps the full grid for fusion.
+3. **Fill gaps.** With poses fixed, SpanSfM triangulates unused matches and checks depth candidates against up to 24 additional views. If the depths agree across different viewing angles, it refines each point along its original viewing ray.
+
+[Derivation](docs/method.md) · [Pipeline](spansfm/pipeline.py) · [CUDA kernel](csrc/cloud/consensus.cu)
 
 ## Benchmarks
 
