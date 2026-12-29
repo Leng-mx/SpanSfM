@@ -6,9 +6,9 @@ We varied the SfM input to [InstantGS](https://github.com/jonggul2/InstantGS/tre
 
 ## Quality by dataset
 
-[![Five SfM inputs compared on PSNR, SSIM and LPIPS for Mip-NeRF 360, Tanks and Temples, and Deep Blending.](../../../docs/images/instantgs-datasets.svg)](../../../docs/images/instantgs-datasets.svg)
+[![PSNR, SSIM and LPIPS across three datasets for COLMAP, GLOMAP, InstantSfM and SpanSfM full.](../../../docs/images/instantgs-datasets.svg)](../../../docs/images/instantgs-datasets.svg)
 
-*Farther right is better. Each dataset has its own axis ranges. GLOMAP leads on Mip-NeRF 360, COLMAP on Tanks and Temples, and the two SpanSfM variants split the best scores on Deep Blending.*
+*Farther right is better. Scales vary by dataset. Plots show the full SpanSfM cloud. Tables include both variants.*
 
 Each run averages all test views. We then average the three training seeds per scene and weight each scene equally. Registration counts pool training cameras. PSNR is in dB. LPIPS uses VGG16. **Bold** marks the best quality score within each group. See [timing](#timing) for the stage definitions.
 
@@ -78,9 +78,9 @@ The gain comes from Dr. Johnson. On Playroom, COLMAP and GLOMAP score higher tha
 
 ## Timing
 
-[![Deep Blending. PSNR, SSIM and LPIPS versus SfM time per scene for five InstantGS inputs.](../../../docs/images/instantgs-deep-blending.svg)](../../../docs/images/instantgs-deep-blending.svg)
+[![Deep Blending. InstantGS quality versus SfM time for COLMAP, GLOMAP, InstantSfM and SpanSfM full.](../../../docs/images/instantgs-deep-blending.svg)](../../../docs/images/instantgs-deep-blending.svg)
 
-*The plot shows Deep Blending only. The two SpanSfM inputs use the same reconstruction, averaging 2.04 s per scene. [View the time and quality plot for all 13 scenes](../../../docs/images/instantgs-comparison.svg).*
+*Both SpanSfM variants share the same SfM time. [View all 13 scenes](../../../docs/images/instantgs-comparison.svg).*
 
 ### Stage times across all 13 scenes
 

@@ -1,281 +1,317 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="828" viewBox="0 0 1200 828" role="img">
-<title>InstantGS quality by dataset and SfM method</title>
-<desc>Mean test scores across nine Mip-NeRF 360 scenes, two Tanks and Temples scenes, and two Deep Blending scenes. Each dataset has its own axis scale. Farther right is better, including reversed LPIPS.</desc>
-<rect width="1200" height="828" fill="#f8faf9"/>
-<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
-<text x="372.00" y="39.00" fill="#152f3d" font-size="22" font-weight="700" text-anchor="middle">PSNR (dB) ↑</text>
-<text x="696.00" y="39.00" fill="#152f3d" font-size="22" font-weight="700" text-anchor="middle">SSIM ↑</text>
-<text x="1020.00" y="39.00" fill="#152f3d" font-size="22" font-weight="700" text-anchor="middle">LPIPS ↓</text>
-<text x="24.00" y="39.00" fill="#152f3d" font-size="22" font-weight="700" text-anchor="start">SfM input</text>
-<rect x="0" y="58" width="1200" height="40" fill="#e7efef"/>
-<text x="24.00" y="85.00" fill="#152f3d" font-size="20" font-weight="700" text-anchor="start">Mip-NeRF 360</text>
-<circle cx="32.00" cy="126.00" r="6" fill="#395e98"/>
-<text x="51.00" y="132.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">COLMAP</text>
-<path d="M32.00 157.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="51.00" y="170.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">GLOMAP</text>
-<rect x="27.00" y="197.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="51.00" y="208.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">InstantSfM</text>
-<circle cx="32.00" cy="240.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="51.00" y="246.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">SpanSfM · tracks</text>
-<circle cx="32.00" cy="278.00" r="6" fill="#007568"/>
-<text x="51.00" y="284.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="start">SpanSfM · full</text>
-<text x="236.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">25</text>
-<path d="M236.00 103.00L236.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="348.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">26</text>
-<path d="M348.00 103.00L348.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="460.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">27</text>
-<path d="M460.00 103.00L460.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M236.00 126.00L460.00 126.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 126.00L400.70 126.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="400.70" cy="126.00" r="6" fill="#395e98"/>
-<text x="535.00" y="132.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">26.47</text>
-<path d="M236.00 164.00L460.00 164.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 164.00L422.59 164.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M422.59 157.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="535.00" y="170.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">26.67</text>
-<path d="M236.00 202.00L460.00 202.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 202.00L342.81 202.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="337.81" y="197.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="535.00" y="208.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">25.95</text>
-<path d="M236.00 240.00L460.00 240.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 240.00L250.61 240.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="250.61" cy="240.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="535.00" y="246.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">25.13</text>
-<path d="M236.00 278.00L460.00 278.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 278.00L253.49 278.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="253.49" cy="278.00" r="6" fill="#007568"/>
-<text x="535.00" y="284.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">25.16</text>
-<text x="560.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.70</text>
-<path d="M560.00 103.00L560.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="672.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.76</text>
-<path d="M672.00 103.00L672.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="784.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.82</text>
-<path d="M784.00 103.00L784.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M560.00 126.00L784.00 126.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 126.00L724.19 126.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="724.19" cy="126.00" r="6" fill="#395e98"/>
-<text x="859.00" y="132.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.7880</text>
-<path d="M560.00 164.00L784.00 164.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 164.00L747.32 164.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M747.32 157.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="859.00" y="170.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">0.8003</text>
-<path d="M560.00 202.00L784.00 202.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 202.00L679.38 202.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="674.38" y="197.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="859.00" y="208.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.7640</text>
-<path d="M560.00 240.00L784.00 240.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 240.00L601.78 240.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="601.78" cy="240.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="859.00" y="246.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.7224</text>
-<path d="M560.00 278.00L784.00 278.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 278.00L605.54 278.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="605.54" cy="278.00" r="6" fill="#007568"/>
-<text x="859.00" y="284.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.7244</text>
-<text x="884.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.26</text>
-<path d="M884.00 103.00L884.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="996.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.24</text>
-<path d="M996.00 103.00L996.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="1108.00" y="84.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.22</text>
-<path d="M1108.00 103.00L1108.00 295.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M884.00 126.00L1108.00 126.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 126.00L1084.62 126.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="1084.62" cy="126.00" r="6" fill="#395e98"/>
-<text x="1183.00" y="132.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.2242</text>
-<path d="M884.00 164.00L1108.00 164.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 164.00L1101.74 164.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M1101.74 157.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="1183.00" y="170.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">0.2211</text>
-<path d="M884.00 202.00L1108.00 202.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 202.00L1037.39 202.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="1032.39" y="197.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="1183.00" y="208.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.2326</text>
-<path d="M884.00 240.00L1108.00 240.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 240.00L931.90 240.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="931.90" cy="240.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="1183.00" y="246.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.2514</text>
-<path d="M884.00 278.00L1108.00 278.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 278.00L958.26 278.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="958.26" cy="278.00" r="6" fill="#007568"/>
-<text x="1183.00" y="284.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.2467</text>
-<rect x="0" y="310" width="1200" height="40" fill="#e7efef"/>
-<text x="24.00" y="337.00" fill="#152f3d" font-size="20" font-weight="700" text-anchor="start">Tanks &amp; Temples</text>
-<circle cx="32.00" cy="378.00" r="6" fill="#395e98"/>
-<text x="51.00" y="384.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">COLMAP</text>
-<path d="M32.00 409.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="51.00" y="422.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">GLOMAP</text>
-<rect x="27.00" y="449.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="51.00" y="460.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">InstantSfM</text>
-<circle cx="32.00" cy="492.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="51.00" y="498.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">SpanSfM · tracks</text>
-<circle cx="32.00" cy="530.00" r="6" fill="#007568"/>
-<text x="51.00" y="536.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="start">SpanSfM · full</text>
-<text x="236.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">14</text>
-<path d="M236.00 355.00L236.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="348.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">19</text>
-<path d="M348.00 355.00L348.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="460.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">24</text>
-<path d="M460.00 355.00L460.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M236.00 378.00L460.00 378.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 378.00L447.25 378.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="447.25" cy="378.00" r="6" fill="#395e98"/>
-<text x="535.00" y="384.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">23.43</text>
-<path d="M236.00 416.00L460.00 416.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 416.00L251.48 416.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M251.48 409.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="535.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">14.69</text>
-<path d="M236.00 454.00L460.00 454.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 454.00L263.08 454.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="258.08" y="449.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="535.00" y="460.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">15.21</text>
-<path d="M236.00 492.00L460.00 492.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 492.00L435.36 492.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="435.36" cy="492.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="535.00" y="498.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">22.90</text>
-<path d="M236.00 530.00L460.00 530.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 530.00L434.73 530.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="434.73" cy="530.00" r="6" fill="#007568"/>
-<text x="535.00" y="536.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">22.87</text>
-<text x="560.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.50</text>
-<path d="M560.00 355.00L560.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="672.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.70</text>
-<path d="M672.00 355.00L672.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="784.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.90</text>
-<path d="M784.00 355.00L784.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M560.00 378.00L784.00 378.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 378.00L755.61 378.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="755.61" cy="378.00" r="6" fill="#395e98"/>
-<text x="859.00" y="384.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">0.8493</text>
-<path d="M560.00 416.00L784.00 416.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 416.00L573.57 416.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M573.57 409.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="859.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.5242</text>
-<path d="M560.00 454.00L784.00 454.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 454.00L590.40 454.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="585.40" y="449.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="859.00" y="460.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.5543</text>
-<path d="M560.00 492.00L784.00 492.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 492.00L743.65 492.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="743.65" cy="492.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="859.00" y="498.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.8279</text>
-<path d="M560.00 530.00L784.00 530.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 530.00L743.81 530.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="743.81" cy="530.00" r="6" fill="#007568"/>
-<text x="859.00" y="536.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.8282</text>
-<text x="884.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.50</text>
-<path d="M884.00 355.00L884.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="996.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.325</text>
-<path d="M996.00 355.00L996.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="1108.00" y="336.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.15</text>
-<path d="M1108.00 355.00L1108.00 547.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M884.00 378.00L1108.00 378.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 378.00L1089.79 378.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="1089.79" cy="378.00" r="6" fill="#395e98"/>
-<text x="1183.00" y="384.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">0.1785</text>
-<path d="M884.00 416.00L1108.00 416.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 416.00L900.86 416.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M900.86 409.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="1183.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.4737</text>
-<path d="M884.00 454.00L1108.00 454.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 454.00L910.47 454.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="905.47" y="449.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="1183.00" y="460.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.4586</text>
-<path d="M884.00 492.00L1108.00 492.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 492.00L1081.50 492.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="1081.50" cy="492.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="1183.00" y="498.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.1914</text>
-<path d="M884.00 530.00L1108.00 530.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 530.00L1082.54 530.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="1082.54" cy="530.00" r="6" fill="#007568"/>
-<text x="1183.00" y="536.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.1898</text>
-<rect x="0" y="562" width="1200" height="40" fill="#e7efef"/>
-<text x="24.00" y="589.00" fill="#152f3d" font-size="20" font-weight="700" text-anchor="start">Deep Blending</text>
-<circle cx="32.00" cy="630.00" r="6" fill="#395e98"/>
-<text x="51.00" y="636.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">COLMAP</text>
-<path d="M32.00 661.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="51.00" y="674.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">GLOMAP</text>
-<rect x="27.00" y="701.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="51.00" y="712.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">InstantSfM</text>
-<circle cx="32.00" cy="744.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="51.00" y="750.00" fill="#152f3d" font-size="18" font-weight="400" text-anchor="start">SpanSfM · tracks</text>
-<circle cx="32.00" cy="782.00" r="6" fill="#007568"/>
-<text x="51.00" y="788.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="start">SpanSfM · full</text>
-<text x="236.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">21</text>
-<path d="M236.00 607.00L236.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="348.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">24</text>
-<path d="M348.00 607.00L348.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="460.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">27</text>
-<path d="M460.00 607.00L460.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M236.00 630.00L460.00 630.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 630.00L398.71 630.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="398.71" cy="630.00" r="6" fill="#395e98"/>
-<text x="535.00" y="636.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">25.36</text>
-<path d="M236.00 668.00L460.00 668.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 668.00L394.03 668.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M394.03 661.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="535.00" y="674.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">25.23</text>
-<path d="M236.00 706.00L460.00 706.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 706.00L254.51 706.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="249.51" y="701.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="535.00" y="712.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">21.50</text>
-<path d="M236.00 744.00L460.00 744.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 744.00L434.54 744.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="434.54" cy="744.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="535.00" y="750.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">26.32</text>
-<path d="M236.00 782.00L460.00 782.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M236.00 782.00L433.92 782.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="433.92" cy="782.00" r="6" fill="#007568"/>
-<text x="535.00" y="788.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">26.30</text>
-<text x="560.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.72</text>
-<path d="M560.00 607.00L560.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="672.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.78</text>
-<path d="M672.00 607.00L672.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="784.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.84</text>
-<path d="M784.00 607.00L784.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M560.00 630.00L784.00 630.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 630.00L703.31 630.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="703.31" cy="630.00" r="6" fill="#395e98"/>
-<text x="859.00" y="636.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.7968</text>
-<path d="M560.00 668.00L784.00 668.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 668.00L705.94 668.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M705.94 661.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="859.00" y="674.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.7982</text>
-<path d="M560.00 706.00L784.00 706.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 706.00L597.62 706.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="592.62" y="701.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="859.00" y="712.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.7402</text>
-<path d="M560.00 744.00L784.00 744.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 744.00L731.30 744.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="731.30" cy="744.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="859.00" y="750.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">0.8118</text>
-<path d="M560.00 782.00L784.00 782.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M560.00 782.00L731.04 782.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="731.04" cy="782.00" r="6" fill="#007568"/>
-<text x="859.00" y="788.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.8116</text>
-<text x="884.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.42</text>
-<path d="M884.00 607.00L884.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="996.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.35</text>
-<path d="M996.00 607.00L996.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<text x="1108.00" y="588.00" fill="#516775" font-size="16" font-weight="400" text-anchor="middle">0.28</text>
-<path d="M1108.00 607.00L1108.00 799.00" stroke="#d9e3e4" stroke-width="1.2"/>
-<path d="M884.00 630.00L1108.00 630.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 630.00L1023.96 630.00" stroke="#395e98" stroke-width="2.1"/>
-<circle cx="1023.96" cy="630.00" r="6" fill="#395e98"/>
-<text x="1183.00" y="636.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.3325</text>
-<path d="M884.00 668.00L1108.00 668.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 668.00L1028.31 668.00" stroke="#925382" stroke-width="2.1"/>
-<path d="M1028.31 661.00l7 7l-7 7l-7 -7Z" fill="#925382"/>
-<text x="1183.00" y="674.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.3298</text>
-<path d="M884.00 706.00L1108.00 706.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 706.00L902.65 706.00" stroke="#af5b23" stroke-width="2.1"/>
-<rect x="897.65" y="701.00" width="10" height="10" rx="1.3" fill="#af5b23"/>
-<text x="1183.00" y="712.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.4083</text>
-<path d="M884.00 744.00L1108.00 744.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 744.00L1067.10 744.00" stroke="#17736c" stroke-width="2.1"/>
-<circle cx="1067.10" cy="744.00" r="6" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
-<text x="1183.00" y="750.00" fill="#516775" font-size="18" font-weight="400" text-anchor="end">0.3056</text>
-<path d="M884.00 782.00L1108.00 782.00" stroke="#dae3e5" stroke-width="1"/>
-<path d="M884.00 782.00L1067.73 782.00" stroke="#007568" stroke-width="2.1"/>
-<circle cx="1067.73" cy="782.00" r="6" fill="#007568"/>
-<text x="1183.00" y="788.00" fill="#152f3d" font-size="18" font-weight="700" text-anchor="end">0.3052</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="526" viewBox="0 0 1230 526" role="img">
+<title>InstantGS quality by dataset</title>
+<desc>Each row has its own scale. Farther right is better for all three quality metrics. SpanSfM uses the full cloud.</desc>
+<rect width="1230" height="526" fill="#fff"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<g transform="translate(284.00 32.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<rect x="-7.12" y="-7.12" width="14.24" height="14.24"/>
+</g>
+<text x="300" y="39" font-size="20" fill="#1A2A32" text-anchor="start" font-weight="400">COLMAP</text>
+<g transform="translate(484.00 32.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<path d="M0 -9.52 9.52 0 0 9.52 -9.52 0Z"/>
+</g>
+<text x="500" y="39" font-size="20" fill="#1A2A32" text-anchor="start" font-weight="400">GLOMAP</text>
+<g transform="translate(684.00 32.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<path d="M0 -10.24 9.28 7.2 -9.28 7.2Z"/>
+</g>
+<text x="700" y="39" font-size="20" fill="#1A2A32" text-anchor="start" font-weight="400">InstantSfM</text>
+<g transform="translate(907.00 32.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<circle r="8.64"/>
+</g>
+<text x="923" y="39" font-size="20" fill="#00786F" text-anchor="start" font-weight="700">SpanSfM</text>
+<text x="369" y="87" font-size="22" fill="#1A2A32" text-anchor="middle" font-weight="700">PSNR (dB) ↑</text>
+<text x="700" y="87" font-size="22" fill="#1A2A32" text-anchor="middle" font-weight="700">SSIM ↑</text>
+<text x="1031" y="87" font-size="22" fill="#1A2A32" text-anchor="middle" font-weight="700">LPIPS ↓</text>
+<text x="20" y="164" font-size="20" fill="#1A2A32" text-anchor="start" font-weight="700">Mip-NeRF 360</text>
+<path d="M231.00 106.00L231.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="231" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">25</text>
+<path d="M300.00 106.00L300.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M369.00 106.00L369.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="369" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">26</text>
+<path d="M438.00 106.00L438.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M507.00 106.00L507.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="507" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">27</text>
+<path d="M231.00 118.00L507.00 118.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 118.00L433.93 118.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(433.93 118.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · COLMAP · PSNR 26.47</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M231.00 143.00L507.00 143.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 143.00L460.91 143.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(460.91 143.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · GLOMAP · PSNR 26.67</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M231.00 168.00L507.00 168.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 168.00L362.61 168.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(362.61 168.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · InstantSfM · PSNR 25.95</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M231.00 193.00L507.00 193.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 193.00L252.55 193.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(252.55 193.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · SpanSfM · PSNR 25.16</title>
+<circle r="8.1"/>
+</g>
+<path d="M562.00 106.00L562.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="562" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.70</text>
+<path d="M631.00 106.00L631.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M700.00 106.00L700.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="700" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.76</text>
+<path d="M769.00 106.00L769.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M838.00 106.00L838.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="838" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.82</text>
+<path d="M562.00 118.00L838.00 118.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 118.00L764.31 118.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(764.31 118.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · COLMAP · SSIM 0.7880</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M562.00 143.00L838.00 143.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 143.00L792.80 143.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(792.80 143.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · GLOMAP · SSIM 0.8003</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M562.00 168.00L838.00 168.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 168.00L709.10 168.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(709.10 168.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · InstantSfM · SSIM 0.7640</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M562.00 193.00L838.00 193.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 193.00L618.12 193.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(618.12 193.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · SpanSfM · SSIM 0.7244</title>
+<circle r="8.1"/>
+</g>
+<path d="M893.00 106.00L893.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="893" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.26</text>
+<path d="M962.00 106.00L962.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M1031.00 106.00L1031.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="1031" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.24</text>
+<path d="M1100.00 106.00L1100.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M1169.00 106.00L1169.00 205.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="1169" y="226" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.22</text>
+<path d="M893.00 118.00L1169.00 118.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 118.00L1140.19 118.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(1140.19 118.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · COLMAP · LPIPS 0.2242</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M893.00 143.00L1169.00 143.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 143.00L1161.28 143.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(1161.28 143.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · GLOMAP · LPIPS 0.2211</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M893.00 168.00L1169.00 168.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 168.00L1082.00 168.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(1082.00 168.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · InstantSfM · LPIPS 0.2326</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M893.00 193.00L1169.00 193.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 193.00L984.50 193.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(984.50 193.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Mip-NeRF 360 · SpanSfM · LPIPS 0.2467</title>
+<circle r="8.1"/>
+</g>
+<text x="20" y="303" font-size="20" fill="#1A2A32" text-anchor="start" font-weight="700">Tanks &amp; Temples</text>
+<path d="M231.00 245.00L231.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="231" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">14</text>
+<path d="M300.00 245.00L300.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M369.00 245.00L369.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="369" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">19</text>
+<path d="M438.00 245.00L438.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M507.00 245.00L507.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="507" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">24</text>
+<path d="M231.00 257.00L507.00 257.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 257.00L491.29 257.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(491.29 257.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · COLMAP · PSNR 23.43</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M231.00 282.00L507.00 282.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 282.00L250.07 282.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(250.07 282.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · GLOMAP · PSNR 14.69</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M231.00 307.00L507.00 307.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 307.00L264.37 307.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(264.37 307.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · InstantSfM · PSNR 15.21</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M231.00 332.00L507.00 332.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 332.00L475.86 332.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(475.86 332.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · SpanSfM · PSNR 22.87</title>
+<circle r="8.1"/>
+</g>
+<path d="M562.00 245.00L562.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="562" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.50</text>
+<path d="M631.00 245.00L631.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M700.00 245.00L700.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="700" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.70</text>
+<path d="M769.00 245.00L769.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M838.00 245.00L838.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="838" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.90</text>
+<path d="M562.00 257.00L838.00 257.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 257.00L803.02 257.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(803.02 257.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · COLMAP · SSIM 0.8493</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M562.00 282.00L838.00 282.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 282.00L578.72 282.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(578.72 282.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · GLOMAP · SSIM 0.5242</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M562.00 307.00L838.00 307.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 307.00L599.46 307.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(599.46 307.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · InstantSfM · SSIM 0.5543</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M562.00 332.00L838.00 332.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 332.00L788.47 332.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(788.47 332.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · SpanSfM · SSIM 0.8282</title>
+<circle r="8.1"/>
+</g>
+<path d="M893.00 245.00L893.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="893" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.50</text>
+<path d="M962.00 245.00L962.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M1031.00 245.00L1031.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="1031" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.32</text>
+<path d="M1100.00 245.00L1100.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M1169.00 245.00L1169.00 344.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="1169" y="365" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.14</text>
+<path d="M893.00 257.00L1169.00 257.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 257.00L1139.52 257.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(1139.52 257.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · COLMAP · LPIPS 0.1785</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M893.00 282.00L1169.00 282.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 282.00L913.19 282.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(913.19 282.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · GLOMAP · LPIPS 0.4737</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M893.00 307.00L1169.00 307.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 307.00L924.70 307.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(924.70 307.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · InstantSfM · LPIPS 0.4586</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M893.00 332.00L1169.00 332.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 332.00L1130.84 332.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(1130.84 332.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Tanks &amp; Temples · SpanSfM · LPIPS 0.1898</title>
+<circle r="8.1"/>
+</g>
+<text x="20" y="442" font-size="20" fill="#1A2A32" text-anchor="start" font-weight="700">Deep Blending</text>
+<path d="M231.00 384.00L231.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="231" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">21</text>
+<path d="M300.00 384.00L300.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M369.00 384.00L369.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="369" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">24</text>
+<path d="M438.00 384.00L438.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M507.00 384.00L507.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="507" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">27</text>
+<path d="M231.00 396.00L507.00 396.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 396.00L431.48 396.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(431.48 396.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · COLMAP · PSNR 25.36</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M231.00 421.00L507.00 421.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 421.00L425.72 421.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(425.72 421.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · GLOMAP · PSNR 25.23</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M231.00 446.00L507.00 446.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 446.00L253.81 446.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(253.81 446.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · InstantSfM · PSNR 21.50</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M231.00 471.00L507.00 471.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M231.00 471.00L474.87 471.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(474.87 471.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · SpanSfM · PSNR 26.30</title>
+<circle r="8.1"/>
+</g>
+<path d="M562.00 384.00L562.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="562" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.72</text>
+<path d="M631.00 384.00L631.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M700.00 384.00L700.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="700" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.78</text>
+<path d="M769.00 384.00L769.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M838.00 384.00L838.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="838" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.84</text>
+<path d="M562.00 396.00L838.00 396.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 396.00L738.58 396.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(738.58 396.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · COLMAP · SSIM 0.7968</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M562.00 421.00L838.00 421.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 421.00L741.82 421.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(741.82 421.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · GLOMAP · SSIM 0.7982</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M562.00 446.00L838.00 446.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 446.00L608.35 446.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(608.35 446.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · InstantSfM · SSIM 0.7402</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M562.00 471.00L838.00 471.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M562.00 471.00L772.75 471.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(772.75 471.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · SpanSfM · SSIM 0.8116</title>
+<circle r="8.1"/>
+</g>
+<path d="M893.00 384.00L893.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="893" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.42</text>
+<path d="M962.00 384.00L962.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M1031.00 384.00L1031.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="1031" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.35</text>
+<path d="M1100.00 384.00L1100.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<path d="M1169.00 384.00L1169.00 483.00" stroke="#DCE3E6" stroke-width="1"/>
+<text x="1169" y="504" font-size="17" fill="#52616D" text-anchor="middle" font-weight="400">0.28</text>
+<path d="M893.00 396.00L1169.00 396.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 396.00L1065.45 396.00" stroke="#355D92" stroke-width="1.8"/>
+<g transform="translate(1065.45 396.00)" fill="#355D92" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · COLMAP · LPIPS 0.3325</title>
+<rect x="-6.675" y="-6.675" width="13.35" height="13.35"/>
+</g>
+<path d="M893.00 421.00L1169.00 421.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 421.00L1070.81 421.00" stroke="#BC7723" stroke-width="1.8"/>
+<g transform="translate(1070.81 421.00)" fill="#BC7723" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · GLOMAP · LPIPS 0.3298</title>
+<path d="M0 -8.925 8.925 0 0 8.925 -8.925 0Z"/>
+</g>
+<path d="M893.00 446.00L1169.00 446.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 446.00L915.98 446.00" stroke="#896392" stroke-width="1.8"/>
+<g transform="translate(915.98 446.00)" fill="#896392" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · InstantSfM · LPIPS 0.4083</title>
+<path d="M0 -9.6 8.7 6.75 -8.7 6.75Z"/>
+</g>
+<path d="M893.00 471.00L1169.00 471.00" stroke="#e6eaec" stroke-width="1"/>
+<path d="M893.00 471.00L1119.38 471.00" stroke="#00786F" stroke-width="1.8"/>
+<g transform="translate(1119.38 471.00)" fill="#00786F" stroke="white" stroke-width="1.65" stroke-linejoin="round">
+<title>Deep Blending · SpanSfM · LPIPS 0.3052</title>
+<circle r="8.1"/>
+</g>
 </g>
 </svg>

@@ -116,9 +116,9 @@ A scene is complete when every view registers. Missing cameras score zero on all
 
 We trained [InstantGS](https://github.com/jonggul2/InstantGS) from each SfM reconstruction. We held out every eighth image before feature extraction and evaluated the same **378 views across 13 scenes**. Each dataset average gives equal weight to its scenes.
 
-[![Deep Blending. PSNR, SSIM and LPIPS versus SfM time per scene for five InstantGS inputs.](docs/images/instantgs-deep-blending.svg)](docs/images/instantgs-deep-blending.svg)
+[![Deep Blending. InstantGS quality versus SfM time for COLMAP, GLOMAP, InstantSfM and SpanSfM full.](docs/images/instantgs-deep-blending.svg)](docs/images/instantgs-deep-blending.svg)
 
-*We highlight Deep Blending, where the two SpanSfM variants lead on all three metrics under [standard alignment](benchmarks/results/instantgs/README.md#evaluation-protocol). Each point averages Dr. Johnson and Playroom. The horizontal axis shows SfM time alone. LPIPS decreases upward.*
+*Mean of Dr. Johnson and Playroom with [standard alignment](benchmarks/results/instantgs/README.md#evaluation-protocol). SpanSfM uses the full cloud. LPIPS decreases upward.*
 
 #### Deep Blending · 2 scenes · 62 test views
 
