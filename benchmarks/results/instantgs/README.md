@@ -66,9 +66,11 @@ On Truck, GLOMAP and InstantSfM registered all 219 training cameras but recovere
 
 ## Timing
 
-[![Mean PSNR, SSIM and LPIPS versus the measured sum of SfM and InstantGS times on a log scale.](../../../docs/images/instantgs-comparison.svg)](../../../docs/images/instantgs-comparison.svg)
+[![Mean PSNR, SSIM and LPIPS versus SfM time per scene on a logarithmic scale.](../../../docs/images/instantgs-comparison.svg)](../../../docs/images/instantgs-comparison.svg)
 
-Seconds per scene on shared NVIDIA A100 GPUs. **GS incl. setup** covers input loading, initialization and the optimization loop. **Sum** adds SfM to GS including setup and excludes evaluation. The loop is counted once.
+The chart uses the **SfM** column, which combines feature extraction, matching and mapping. Both SpanSfM inputs share the same 1.94 s reconstruction.
+
+The table reports seconds per scene on shared NVIDIA A100 GPUs. **GS incl. setup** covers input loading, initialization and the optimization loop. **Sum** adds SfM to GS including setup and excludes evaluation. The loop is counted once.
 
 | SfM input | Features + matching | Mapping | SfM | GS loop | GS incl. setup | Sum |
 |:--|--:|--:|--:|--:|--:|--:|

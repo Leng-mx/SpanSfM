@@ -116,9 +116,9 @@ A scene is complete when every view registers. Missing cameras score zero on all
 
 We trained [InstantGS](https://github.com/jonggul2/InstantGS) from each SfM reconstruction and evaluated the same **378 held-out views across 13 scenes**. We withheld every eighth image before feature extraction.
 
-[![PSNR, SSIM and LPIPS versus the sum of SfM and InstantGS times. All five inputs use the same trainer.](docs/images/instantgs-comparison.svg)](docs/images/instantgs-comparison.svg)
+[![InstantGS quality versus SfM time per scene for five inputs.](docs/images/instantgs-comparison.svg)](docs/images/instantgs-comparison.svg)
 
-*Each point averages 13 scenes. Better scores appear higher, with LPIPS decreasing upward. The two SpanSfM inputs nearly overlap.*
+*Each point averages 13 scenes. The horizontal axis shows SfM time only, including feature extraction, matching and mapping. LPIPS decreases upward.*
 
 | SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
 |:--|--:|--:|--:|--:|--:|--:|--:|
