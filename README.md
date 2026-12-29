@@ -167,6 +167,17 @@ The three baselines share exhaustive matching at 1,752 px and include model expo
 
 [Metric definitions](benchmarks/README.md#metrics) · [Geometry scores](benchmarks/baselines.md#point-clouds) · [Timing protocol](benchmarks/baselines.md#timing-protocol)
 
+## Acknowledgements
+
+We thank the authors and contributors of these projects for sharing their work.
+
+| Project | Role in our evaluation |
+|:--|:--|
+| [COLMAP](https://github.com/colmap/colmap) | Feature extraction, matching and incremental SfM baseline |
+| [GLOMAP](https://github.com/colmap/glomap) | Global SfM baseline via PyCOLMAP |
+| [InstantSfM](https://github.com/cre185/InstantSfM) | GPU-accelerated global SfM baseline |
+| [InstantGS](https://github.com/jonggul2/InstantGS) | Gaussian splatting training and rendering for held-out views |
+
 ## Citation
 
 ```bibtex
