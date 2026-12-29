@@ -114,29 +114,51 @@ A scene is complete when every view registers. Missing cameras score zero on all
 
 ### Novel views with InstantGS
 
-We trained [InstantGS](https://github.com/jonggul2/InstantGS) from each SfM reconstruction and evaluated the same **378 held-out views across 13 scenes**. We withheld every eighth image before feature extraction.
+We trained [InstantGS](https://github.com/jonggul2/InstantGS) from each SfM reconstruction. We held out every eighth image before feature extraction and evaluated the same **378 views across 13 scenes**. Each dataset average gives equal weight to its scenes.
 
-[![InstantGS quality versus SfM time per scene for five inputs.](docs/images/instantgs-comparison.svg)](docs/images/instantgs-comparison.svg)
+[![Deep Blending. PSNR, SSIM and LPIPS versus SfM time per scene for five InstantGS inputs.](docs/images/instantgs-deep-blending.svg)](docs/images/instantgs-deep-blending.svg)
 
-*Each point averages 13 scenes. The horizontal axis shows SfM time only, including feature extraction, matching and mapping. LPIPS decreases upward.*
+*We highlight Deep Blending, where the two SpanSfM variants lead on all three metrics under [standard alignment](benchmarks/results/instantgs/README.md#evaluation-protocol). Each point averages Dr. Johnson and Playroom. The horizontal axis shows SfM time alone. LPIPS decreases upward.*
+
+#### Deep Blending · 2 scenes · 62 test views
 
 | SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
 |:--|--:|--:|--:|--:|--:|--:|--:|
-| COLMAP | 2,601/2,602 | **25.83** | **0.7988** | **0.2338** | 722.79 | 4.52 | 727.30 |
-| GLOMAP | 2,602/2,602 | 24.60 | 0.7575 | 0.2767 | 593.72 | 4.73 | 598.45 |
-| InstantSfM | 2,601/2,602 | 23.61 | 0.7280 | 0.2944 | 590.61 | 4.95 | 595.56 |
-| SpanSfM · tracks | 2,590/2,602 | 24.97 | 0.7524 | 0.2505 | 1.94 | 4.14 | 6.08 |
-| SpanSfM · full | 2,590/2,602 | 24.98 | 0.7538 | 0.2470 | 1.94 | 4.35 | 6.29 |
+| COLMAP | 425/426 | 25.36 | 0.7968 | 0.3325 | 571.58 | 2.85 | 574.43 |
+| GLOMAP | 426/426 | 25.23 | 0.7982 | 0.3298 | 408.56 | 2.85 | 411.41 |
+| InstantSfM | 425/426 | 21.50 | 0.7402 | 0.4083 | 736.95 | 2.72 | 739.67 |
+| SpanSfM · tracks | 425/426 | **26.32** | **0.8118** | 0.3056 | 2.04 | 3.48 | 5.52 |
+| SpanSfM · full | 425/426 | 26.30 | 0.8116 | **0.3052** | 2.04 | 2.36 | 4.39 |
 
-**Timing.** GS includes setup and optimization. The sum combines separately timed stages on shared A100s. The baselines use exhaustive matching. SpanSfM uses selected pairs and reuses one reconstruction for both rows. [Timing protocol](benchmarks/results/instantgs/README.md#timing)
+SpanSfM leads on Dr. Johnson. COLMAP and GLOMAP score higher on Playroom. The ranking changes with [robust camera alignment](benchmarks/results/instantgs/README.md#alignment-sensitivity).
 
-COLMAP leads on all three quality metrics overall. GLOMAP leads on Mip-NeRF 360. On Deep Blending, SpanSfM tracks has the highest PSNR and SSIM, and the full cloud has the lowest LPIPS.
+#### Mip-NeRF 360 · 9 scenes · 246 test views
 
-[**Compare by dataset**](benchmarks/results/instantgs/README.md#quality-by-dataset) · [Alignment sensitivity](benchmarks/results/instantgs/README.md#alignment-sensitivity) · [Per-scene CSV](benchmarks/results/instantgs/scenes.csv) · [Excel workbook](benchmarks/results/instantgs/SpanSfM-InstantGS.xlsx)
+| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| COLMAP | 1,694/1,694 | 26.47 | 0.7880 | 0.2242 | 737.87 | 5.01 | 742.88 |
+| GLOMAP | 1,694/1,694 | **26.67** | **0.8003** | **0.2211** | 624.81 | 5.16 | 629.97 |
+| InstantSfM | 1,694/1,694 | 25.95 | 0.7640 | 0.2326 | 507.13 | 5.52 | 512.65 |
+| SpanSfM · tracks | 1,683/1,694 | 25.13 | 0.7224 | 0.2514 | 1.95 | 4.24 | 6.20 |
+| SpanSfM · full | 1,683/1,694 | 25.16 | 0.7244 | 0.2467 | 1.95 | 4.95 | 6.90 |
 
-[![InstantGS renders of Bicycle and Kitchen from COLMAP, GLOMAP, InstantSfM and SpanSfM. Matching detail crops show wheel spokes and the yellow loader’s linkage.](docs/images/instantgs-views.webp)](docs/images/instantgs-views.webp)
+#### Tanks and Temples · 2 scenes · 70 test views
 
-*Bicycle and Kitchen, Mip-NeRF 360. Each row shows the same target view. The strips enlarge the outlined regions 3×. SpanSfM uses the full cloud.*
+| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| COLMAP | 482/482 | **23.43** | **0.8493** | **0.1785** | 806.11 | 3.95 | 810.07 |
+| GLOMAP | 482/482 | 14.69 | 0.5242 | 0.4737 | 638.97 | 4.65 | 643.63 |
+| InstantSfM | 482/482 | 15.21 | 0.5543 | 0.4586 | 819.89 | 4.63 | 824.51 |
+| SpanSfM · tracks | 482/482 | 22.90 | 0.8279 | 0.1914 | 1.79 | 4.36 | 6.15 |
+| SpanSfM · full | 482/482 | 22.87 | 0.8282 | 0.1898 | 1.79 | 3.69 | 5.47 |
+
+**Timing.** SfM includes features, matching and mapping. GS includes setup and optimization. The sum combines separately timed stages on shared A100s. The baselines use exhaustive matching. SpanSfM uses selected pairs and shares one reconstruction across both rows. [Timing protocol](benchmarks/results/instantgs/README.md#timing)
+
+COLMAP leads on all three quality metrics across the 13 scenes. [Overall results](benchmarks/results/instantgs/README.md#overall-results) · [Dataset comparison](benchmarks/results/instantgs/README.md#quality-by-dataset) · [Per-scene CSV](benchmarks/results/instantgs/scenes.csv) · [Excel workbook](benchmarks/results/instantgs/SpanSfM-InstantGS.xlsx)
+
+[![InstantGS renders of Dr. Johnson and Playroom with the same detail crops across COLMAP, GLOMAP, InstantSfM and SpanSfM.](docs/images/instantgs-deep-blending-views.webp)](docs/images/instantgs-deep-blending-views.webp)
+
+*Deep Blending. Dr. Johnson (top) and Playroom (bottom). The strips enlarge the same region 3× across methods. SpanSfM uses the full cloud.*
 
 ### ScanNet++ DSLR
 

@@ -10,49 +10,53 @@ We varied the SfM input to [InstantGS](https://github.com/jonggul2/InstantGS/tre
 
 *Farther right is better. Each dataset has its own axis ranges. GLOMAP leads on Mip-NeRF 360, COLMAP on Tanks and Temples, and the two SpanSfM variants split the best scores on Deep Blending.*
 
-Each run averages all test views. We then average the three training seeds per scene and weight each scene equally. Registration counts pool training cameras. PSNR is in dB. LPIPS uses VGG16. **Bold** marks the best value within each group.
+Each run averages all test views. We then average the three training seeds per scene and weight each scene equally. Registration counts pool training cameras. PSNR is in dB. LPIPS uses VGG16. **Bold** marks the best quality score within each group. See [timing](#timing) for the stage definitions.
 
-### All 13 scenes · 378 test views
+### Overall results
 
-| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|:--|--:|--:|--:|--:|
-| COLMAP | 2,601/2,602 | **25.83** | **0.7988** | **0.2338** |
-| GLOMAP | 2,602/2,602 | 24.60 | 0.7575 | 0.2767 |
-| InstantSfM | 2,601/2,602 | 23.61 | 0.7280 | 0.2944 |
-| SpanSfM · tracks | 2,590/2,602 | 24.97 | 0.7524 | 0.2505 |
-| SpanSfM · full | 2,590/2,602 | 24.98 | 0.7538 | 0.2470 |
+All 13 scenes · 378 test views
+
+| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| COLMAP | 2,601/2,602 | **25.83** | **0.7988** | **0.2338** | 722.79 | 4.52 | 727.30 |
+| GLOMAP | 2,602/2,602 | 24.60 | 0.7575 | 0.2767 | 593.72 | 4.73 | 598.45 |
+| InstantSfM | 2,601/2,602 | 23.61 | 0.7280 | 0.2944 | 590.61 | 4.95 | 595.56 |
+| SpanSfM · tracks | 2,590/2,602 | 24.97 | 0.7524 | 0.2505 | 1.94 | 4.14 | 6.08 |
+| SpanSfM · full | 2,590/2,602 | 24.98 | 0.7538 | 0.2470 | 1.94 | 4.35 | 6.29 |
 
 ### Mip-NeRF 360 · 9 scenes · 246 test views
 
-| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|:--|--:|--:|--:|--:|
-| COLMAP | 1,694/1,694 | 26.47 | 0.7880 | 0.2242 |
-| GLOMAP | 1,694/1,694 | **26.67** | **0.8003** | **0.2211** |
-| InstantSfM | 1,694/1,694 | 25.95 | 0.7640 | 0.2326 |
-| SpanSfM · tracks | 1,683/1,694 | 25.13 | 0.7224 | 0.2514 |
-| SpanSfM · full | 1,683/1,694 | 25.16 | 0.7244 | 0.2467 |
+| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| COLMAP | 1,694/1,694 | 26.47 | 0.7880 | 0.2242 | 737.87 | 5.01 | 742.88 |
+| GLOMAP | 1,694/1,694 | **26.67** | **0.8003** | **0.2211** | 624.81 | 5.16 | 629.97 |
+| InstantSfM | 1,694/1,694 | 25.95 | 0.7640 | 0.2326 | 507.13 | 5.52 | 512.65 |
+| SpanSfM · tracks | 1,683/1,694 | 25.13 | 0.7224 | 0.2514 | 1.95 | 4.24 | 6.20 |
+| SpanSfM · full | 1,683/1,694 | 25.16 | 0.7244 | 0.2467 | 1.95 | 4.95 | 6.90 |
 
 ### Tanks and Temples · 2 scenes · 70 test views
 
-| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|:--|--:|--:|--:|--:|
-| COLMAP | 482/482 | **23.43** | **0.8493** | **0.1785** |
-| GLOMAP | 482/482 | 14.69 | 0.5242 | 0.4737 |
-| InstantSfM | 482/482 | 15.21 | 0.5543 | 0.4586 |
-| SpanSfM · tracks | 482/482 | 22.90 | 0.8279 | 0.1914 |
-| SpanSfM · full | 482/482 | 22.87 | 0.8282 | 0.1898 |
+| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| COLMAP | 482/482 | **23.43** | **0.8493** | **0.1785** | 806.11 | 3.95 | 810.07 |
+| GLOMAP | 482/482 | 14.69 | 0.5242 | 0.4737 | 638.97 | 4.65 | 643.63 |
+| InstantSfM | 482/482 | 15.21 | 0.5543 | 0.4586 | 819.89 | 4.63 | 824.51 |
+| SpanSfM · tracks | 482/482 | 22.90 | 0.8279 | 0.1914 | 1.79 | 4.36 | 6.15 |
+| SpanSfM · full | 482/482 | 22.87 | 0.8282 | 0.1898 | 1.79 | 3.69 | 5.47 |
 
 On Truck, GLOMAP and InstantSfM registered all 219 training cameras but recovered inconsistent camera groups. Their PSNR fell to 7.77 and 8.99 dB, respectively. Both scores count in the two-scene average. See the [alignment check](#alignment-sensitivity).
 
 ### Deep Blending · 2 scenes · 62 test views
 
-| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|:--|--:|--:|--:|--:|
-| COLMAP | 425/426 | 25.36 | 0.7968 | 0.3325 |
-| GLOMAP | 426/426 | 25.23 | 0.7982 | 0.3298 |
-| InstantSfM | 425/426 | 21.50 | 0.7402 | 0.4083 |
-| SpanSfM · tracks | 425/426 | **26.32** | **0.8118** | 0.3056 |
-| SpanSfM · full | 425/426 | 26.30 | 0.8116 | **0.3052** |
+| SfM input | Registered | PSNR ↑ | SSIM ↑ | LPIPS ↓ | SfM (s) | GS (s) | Sum (s) |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| COLMAP | 425/426 | 25.36 | 0.7968 | 0.3325 | 571.58 | 2.85 | 574.43 |
+| GLOMAP | 426/426 | 25.23 | 0.7982 | 0.3298 | 408.56 | 2.85 | 411.41 |
+| InstantSfM | 425/426 | 21.50 | 0.7402 | 0.4083 | 736.95 | 2.72 | 739.67 |
+| SpanSfM · tracks | 425/426 | **26.32** | **0.8118** | 0.3056 | 2.04 | 3.48 | 5.52 |
+| SpanSfM · full | 425/426 | 26.30 | 0.8116 | **0.3052** | 2.04 | 2.36 | 4.39 |
+
+The gain comes from Dr. Johnson. On Playroom, COLMAP and GLOMAP score higher than both SpanSfM inputs. See [alignment sensitivity](#alignment-sensitivity) for the effect of camera outliers.
 
 ### SpanSfM inputs
 
@@ -60,15 +64,25 @@ On Truck, GLOMAP and InstantSfM registered all 219 training cameras but recovere
 
 ## Rendered views
 
+### Deep Blending
+
+[![InstantGS renders of Dr. Johnson and Playroom with the same detail crops across COLMAP, GLOMAP, InstantSfM and SpanSfM.](../../../docs/images/instantgs-deep-blending-views.webp)](../../../docs/images/instantgs-deep-blending-views.webp)
+
+*Dr. Johnson uses `IMG_6442.jpg` and Playroom uses `DSC05686.jpg`. Both are the middle held-out view in filename order, rendered with seed 0. All columns use the same 3× crop within each row. The shift visible on Dr. Johnson illustrates the effect of camera alignment.*
+
+### Mip-NeRF 360
+
 [![Bicycle and Kitchen. Four reconstructions rendered by InstantGS with identical crop boxes for every method.](../../../docs/images/instantgs-views.webp)](../../../docs/images/instantgs-views.webp)
 
 *The middle held-out image in filename order, seed 0. Bicycle uses `_DSC8776.JPG` and Kitchen uses `DSCF0792.JPG`. All four columns use the same 3× crop within each row. The final column uses the full SpanSfM cloud.*
 
 ## Timing
 
-[![Mean PSNR, SSIM and LPIPS versus SfM time per scene on a logarithmic scale.](../../../docs/images/instantgs-comparison.svg)](../../../docs/images/instantgs-comparison.svg)
+[![Deep Blending. PSNR, SSIM and LPIPS versus SfM time per scene for five InstantGS inputs.](../../../docs/images/instantgs-deep-blending.svg)](../../../docs/images/instantgs-deep-blending.svg)
 
-The chart uses the **SfM** column, which combines feature extraction, matching and mapping. Both SpanSfM inputs share the same 1.94 s reconstruction.
+*The plot shows Deep Blending only. The two SpanSfM inputs use the same reconstruction, averaging 2.04 s per scene. [View the time and quality plot for all 13 scenes](../../../docs/images/instantgs-comparison.svg).*
+
+### Stage times across all 13 scenes
 
 The table reports seconds per scene on shared NVIDIA A100 GPUs. **GS incl. setup** covers input loading, initialization and the optimization loop. **Sum** adds SfM to GS including setup and excludes evaluation. The loop is counted once.
 
@@ -104,6 +118,8 @@ An incorrectly placed training camera can shift the entire test trajectory. In a
 | InstantSfM | 23.59 | 25.61 | 0.7273 | 0.7836 | 0.2943 | 0.2459 |
 | SpanSfM · tracks | 24.97 | 25.85 | 0.7523 | 0.7900 | 0.2507 | 0.2365 |
 | SpanSfM · full | 24.96 | 25.85 | 0.7535 | 0.7916 | 0.2471 | 0.2326 |
+
+On Deep Blending, the robust fit changes the ranking. In this separate run, GLOMAP reached 30.05 dB and COLMAP 29.94 dB, compared with 29.38 dB for SpanSfM full. The main results above use every registered training center.
 
 For the robust fit, we sampled 2,048 triples of training centers with random seed 105, skipped degenerate triples and selected the transform with the lowest median residual. We refit four times, keeping centers within three times the current median residual. On Dr. Johnson, COLMAP rose from 20.02 to 29.05 dB with the same trained model. This sensitivity check leaves the main three-seed tables unchanged.
 

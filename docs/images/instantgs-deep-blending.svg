@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1452" height="487" viewBox="0 0 1452 487" role="img">
+<title>Deep Blending · InstantGS quality versus SfM time</title>
+<desc>Dr. Johnson and Playroom, 62 held-out views. The three panels show scene means for PSNR, SSIM and LPIPS using standard camera alignment. The time axis measures SfM alone on a logarithmic scale.</desc>
+<rect width="1452" height="487" fill="#f8faf9"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="28.00" y="40.00" fill="#152f3d" font-size="29" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">Deep Blending</text>
+<text x="1420.00" y="39.00" fill="#516775" font-size="20" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">Dr. Johnson and Playroom   ·   62 held-out views</text>
+<path d="M28.00 60.00L1420.00 60.00" stroke="#aabec4" stroke-width="1"/>
+<text x="60.00" y="100.00" fill="#152f3d" font-size="24" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">PSNR (dB) ↑</text>
+<path d="M60.00 395.00L464.00 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="50.00" y="400.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">21</text>
+<path d="M60.00 353.00L464.00 353.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="50.00" y="358.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">22</text>
+<path d="M60.00 311.00L464.00 311.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="50.00" y="316.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">23</text>
+<path d="M60.00 269.00L464.00 269.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="50.00" y="274.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">24</text>
+<path d="M60.00 227.00L464.00 227.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="50.00" y="232.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">25</text>
+<path d="M60.00 185.00L464.00 185.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="50.00" y="190.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">26</text>
+<path d="M60.00 143.00L464.00 143.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="50.00" y="148.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">27</text>
+<path d="M60.00 122.00L60.00 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="60.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">1</text>
+<path d="M124.25 122.00L124.25 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="124.25" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">3</text>
+<path d="M194.67 122.00L194.67 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="194.67" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">10</text>
+<path d="M258.92 122.00L258.92 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="258.92" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">30</text>
+<path d="M329.33 122.00L329.33 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="329.33" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">100</text>
+<path d="M393.59 122.00L393.59 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="393.59" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">300</text>
+<path d="M464.00 122.00L464.00 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="464.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">1,000</text>
+<path d="M60.00 122.00L60.00 395.00" stroke="#aabec4" stroke-width="1"/>
+<path d="M60.00 395.00L464.00 395.00" stroke="#aabec4" stroke-width="1"/>
+<path d="M431.29 211.96L419.29 176.00" stroke="#395e98" stroke-width="1.4"/>
+<path d="M419.29 176.00L396.00 176.00" stroke="#395e98" stroke-width="1.4"/>
+<text x="390.00" y="173.00" fill="#395e98" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">COLMAP</text>
+<text x="390.00" y="194.00" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">571.58 s · 25.36</text>
+<path d="M411.65 217.21L399.65 272.00" stroke="#925382" stroke-width="1.4"/>
+<path d="M399.65 272.00L396.00 272.00" stroke="#925382" stroke-width="1.4"/>
+<text x="390.00" y="269.00" fill="#925382" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">GLOMAP</text>
+<text x="390.00" y="290.00" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">408.56 s · 25.23</text>
+<text x="432.15" y="369.18" fill="#af5b23" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">InstantSfM</text>
+<text x="432.15" y="390.18" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">736.95 s · 21.50</text>
+<path d="M101.57 171.65L113.57 142.00" stroke="#17736c" stroke-width="1.4"/>
+<path d="M113.57 142.00L120.57 142.00" stroke="#17736c" stroke-width="1.4"/>
+<text x="125.57" y="139.00" fill="#17736c" font-size="19" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">SpanSfM tracks</text>
+<text x="125.57" y="160.00" fill="#516775" font-size="17" font-weight="400" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">2.04 s · 26.32</text>
+<path d="M101.57 172.34L113.57 226.00" stroke="#007568" stroke-width="1.4"/>
+<path d="M113.57 226.00L120.57 226.00" stroke="#007568" stroke-width="1.4"/>
+<text x="125.57" y="223.00" fill="#007568" font-size="19" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">SpanSfM full</text>
+<text x="125.57" y="244.00" fill="#516775" font-size="17" font-weight="400" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">2.04 s · 26.30</text>
+<circle cx="431.29" cy="211.96" r="7" fill="#395e98"/>
+<path d="M411.65 210.21l7 7l-7 7l-7 -7Z" fill="#925382"/>
+<rect x="440.15" y="368.18" width="12" height="12" rx="1.3" fill="#af5b23"/>
+<circle cx="101.57" cy="171.65" r="8" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
+<circle cx="101.57" cy="172.34" r="5" fill="#007568"/>
+<text x="538.00" y="100.00" fill="#152f3d" font-size="24" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">SSIM ↑</text>
+<path d="M538.00 367.70L942.00 367.70" stroke="#d9e3e4" stroke-width="1"/>
+<text x="528.00" y="373.20" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.74</text>
+<path d="M538.00 313.10L942.00 313.10" stroke="#d9e3e4" stroke-width="1"/>
+<text x="528.00" y="318.60" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.76</text>
+<path d="M538.00 258.50L942.00 258.50" stroke="#d9e3e4" stroke-width="1"/>
+<text x="528.00" y="264.00" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.78</text>
+<path d="M538.00 203.90L942.00 203.90" stroke="#d9e3e4" stroke-width="1"/>
+<text x="528.00" y="209.40" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.80</text>
+<path d="M538.00 149.30L942.00 149.30" stroke="#d9e3e4" stroke-width="1"/>
+<text x="528.00" y="154.80" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.82</text>
+<path d="M538.00 122.00L538.00 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="538.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">1</text>
+<path d="M602.25 122.00L602.25 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="602.25" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">3</text>
+<path d="M672.67 122.00L672.67 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="672.67" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">10</text>
+<path d="M736.92 122.00L736.92 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="736.92" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">30</text>
+<path d="M807.33 122.00L807.33 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="807.33" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">100</text>
+<path d="M871.59 122.00L871.59 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="871.59" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">300</text>
+<path d="M942.00 122.00L942.00 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="942.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">1,000</text>
+<path d="M538.00 122.00L538.00 395.00" stroke="#aabec4" stroke-width="1"/>
+<path d="M538.00 395.00L942.00 395.00" stroke="#aabec4" stroke-width="1"/>
+<path d="M909.29 212.71L897.29 272.00" stroke="#395e98" stroke-width="1.4"/>
+<path d="M897.29 272.00L874.00 272.00" stroke="#395e98" stroke-width="1.4"/>
+<text x="868.00" y="269.00" fill="#395e98" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">COLMAP</text>
+<text x="868.00" y="290.00" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">571.58 s · 0.7968</text>
+<path d="M889.65 208.86L877.65 172.00" stroke="#925382" stroke-width="1.4"/>
+<path d="M877.65 172.00L874.00 172.00" stroke="#925382" stroke-width="1.4"/>
+<text x="868.00" y="169.00" fill="#925382" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">GLOMAP</text>
+<text x="868.00" y="190.00" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">408.56 s · 0.7982</text>
+<text x="910.15" y="362.29" fill="#af5b23" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">InstantSfM</text>
+<text x="910.15" y="383.29" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">736.95 s · 0.7402</text>
+<path d="M579.57 171.77L591.57 142.00" stroke="#17736c" stroke-width="1.4"/>
+<path d="M591.57 142.00L598.57 142.00" stroke="#17736c" stroke-width="1.4"/>
+<text x="603.57" y="139.00" fill="#17736c" font-size="19" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">SpanSfM tracks</text>
+<text x="603.57" y="160.00" fill="#516775" font-size="17" font-weight="400" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">2.04 s · 0.8118</text>
+<path d="M579.57 172.15L591.57 226.00" stroke="#007568" stroke-width="1.4"/>
+<path d="M591.57 226.00L598.57 226.00" stroke="#007568" stroke-width="1.4"/>
+<text x="603.57" y="223.00" fill="#007568" font-size="19" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">SpanSfM full</text>
+<text x="603.57" y="244.00" fill="#516775" font-size="17" font-weight="400" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">2.04 s · 0.8116</text>
+<circle cx="909.29" cy="212.71" r="7" fill="#395e98"/>
+<path d="M889.65 201.86l7 7l-7 7l-7 -7Z" fill="#925382"/>
+<rect x="918.15" y="361.29" width="12" height="12" rx="1.3" fill="#af5b23"/>
+<circle cx="579.57" cy="171.77" r="8" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
+<circle cx="579.57" cy="172.15" r="5" fill="#007568"/>
+<text x="1016.00" y="100.00" fill="#152f3d" font-size="24" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">LPIPS ↓</text>
+<path d="M1016.00 122.00L1420.00 122.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1006.00" y="127.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.28</text>
+<path d="M1016.00 161.00L1420.00 161.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1006.00" y="166.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.30</text>
+<path d="M1016.00 200.00L1420.00 200.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1006.00" y="205.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.32</text>
+<path d="M1016.00 239.00L1420.00 239.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1006.00" y="244.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.34</text>
+<path d="M1016.00 278.00L1420.00 278.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1006.00" y="283.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.36</text>
+<path d="M1016.00 317.00L1420.00 317.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1006.00" y="322.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.38</text>
+<path d="M1016.00 356.00L1420.00 356.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1006.00" y="361.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.40</text>
+<path d="M1016.00 395.00L1420.00 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1006.00" y="400.50" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">0.42</text>
+<path d="M1016.00 122.00L1016.00 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1016.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">1</text>
+<path d="M1080.25 122.00L1080.25 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1080.25" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">3</text>
+<path d="M1150.67 122.00L1150.67 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1150.67" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">10</text>
+<path d="M1214.92 122.00L1214.92 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1214.92" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">30</text>
+<path d="M1285.33 122.00L1285.33 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1285.33" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">100</text>
+<path d="M1349.59 122.00L1349.59 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1349.59" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">300</text>
+<path d="M1420.00 122.00L1420.00 395.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="1420.00" y="422.00" fill="#516775" font-size="18" font-weight="400" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">1,000</text>
+<path d="M1016.00 122.00L1016.00 395.00" stroke="#aabec4" stroke-width="1"/>
+<path d="M1016.00 395.00L1420.00 395.00" stroke="#aabec4" stroke-width="1"/>
+<path d="M1387.29 224.43L1375.29 272.00" stroke="#395e98" stroke-width="1.4"/>
+<path d="M1375.29 272.00L1352.00 272.00" stroke="#395e98" stroke-width="1.4"/>
+<text x="1346.00" y="269.00" fill="#395e98" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">COLMAP</text>
+<text x="1346.00" y="290.00" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">571.58 s · 0.3325</text>
+<path d="M1367.65 219.12L1355.65 176.00" stroke="#925382" stroke-width="1.4"/>
+<path d="M1355.65 176.00L1352.00 176.00" stroke="#925382" stroke-width="1.4"/>
+<text x="1346.00" y="173.00" fill="#925382" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">GLOMAP</text>
+<text x="1346.00" y="194.00" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">408.56 s · 0.3298</text>
+<text x="1388.15" y="367.27" fill="#af5b23" font-size="19" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">InstantSfM</text>
+<text x="1388.15" y="388.27" fill="#516775" font-size="17" font-weight="400" text-anchor="end" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">736.95 s · 0.4083</text>
+<path d="M1057.57 171.85L1069.57 226.00" stroke="#17736c" stroke-width="1.4"/>
+<path d="M1069.57 226.00L1076.57 226.00" stroke="#17736c" stroke-width="1.4"/>
+<text x="1081.57" y="223.00" fill="#17736c" font-size="19" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">SpanSfM tracks</text>
+<text x="1081.57" y="244.00" fill="#516775" font-size="17" font-weight="400" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">2.04 s · 0.3056</text>
+<path d="M1057.57 171.08L1069.57 142.00" stroke="#007568" stroke-width="1.4"/>
+<path d="M1069.57 142.00L1076.57 142.00" stroke="#007568" stroke-width="1.4"/>
+<text x="1081.57" y="139.00" fill="#007568" font-size="19" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">SpanSfM full</text>
+<text x="1081.57" y="160.00" fill="#516775" font-size="17" font-weight="400" text-anchor="start" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">2.04 s · 0.3052</text>
+<circle cx="1387.29" cy="224.43" r="7" fill="#395e98"/>
+<path d="M1367.65 212.12l7 7l-7 7l-7 -7Z" fill="#925382"/>
+<rect x="1396.15" y="366.27" width="12" height="12" rx="1.3" fill="#af5b23"/>
+<circle cx="1057.57" cy="171.85" r="8" stroke="#17736c" stroke-width="2.2" fill="#f8faf9"/>
+<circle cx="1057.57" cy="171.08" r="5" fill="#007568"/>
+<text x="726.00" y="466.00" fill="#152f3d" font-size="21" font-weight="500" text-anchor="middle" style="paint-order:stroke;stroke:#f8faf9;stroke-width:4px;stroke-linejoin:round">SfM time per scene (seconds, log scale)</text>
+</g>
+</svg>
