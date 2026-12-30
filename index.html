@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpanSfM · Project video</title>
+  <meta name="description" content="GPU structure from motion for calibrated photographs. Watch SpanSfM reconstruct a garden from 185 photographs.">
+  <link rel="icon" href="mark.svg">
+  <style>
+    :root { color-scheme:dark; font:16px/1.4 system-ui,sans-serif; background:#090f15; color:#f3f7f9 }
+    body { margin:0; display:grid; min-height:100vh; min-height:100svh; place-items:center }
+    main { width:min(94vw, 1600px, calc((100svh - 140px)*16/9)); min-width:min(94vw, 460px) }
+    header, footer, nav, .project { display:flex; align-items:center; justify-content:space-between; gap:1em }
+    header, footer { padding:1.2em 0 }
+    footer { color:#a8bdc9; font-size:.9rem; flex-wrap:wrap }
+    .project { gap:.45em; font-size:1.2rem; font-weight:600; letter-spacing:-.03em; color:inherit }
+    nav { gap:1.3em }
+    a { color:#83dfce; text-decoration:none }
+    a:hover, a:focus-visible { color:white; text-decoration:underline; text-underline-offset:.23em }
+    video { width:100%; aspect-ratio:16/9; display:block; background:black }
+    @media (max-height:520px) and (orientation:landscape) {
+      main { width:min(100vw, 177.778svh); min-width:0 }
+      header,footer { display:none }
+    }
+    @media (max-width:580px) {
+      main { width:100% }
+      header,footer { padding:1em }
+      nav { gap:1em }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="project" href="https://github.com/Leng-mx/SpanSfM"><img width="32" height="24" src="mark.svg" alt="">SpanSfM</a>
+      <a href="https://github.com/Leng-mx/SpanSfM">GitHub ↗</a>
+    </header>
+    <video controls playsinline preload="metadata" poster="poster.webp" aria-label="SpanSfM project video">
+      <source src="https://github.com/Leng-mx/SpanSfM/releases/download/video/SpanSfM-720p.mp4" type="video/mp4">
+      <track src="English.vtt" kind="captions" srclang="en" label="English">
+      <a href="https://github.com/Leng-mx/SpanSfM/releases/tag/video">Download the video</a>
+    </video>
+    <footer>
+      <span>Project video · 1:20</span>
+      <nav aria-label="Download">
+        <a href="https://github.com/Leng-mx/SpanSfM/releases/download/video/SpanSfM.mp4">1080p ↓</a>
+        <a href="https://github.com/Leng-mx/SpanSfM/releases/download/video/SpanSfM-720p.mp4">720p ↓</a>
+        <a href="https://github.com/Leng-mx/SpanSfM/releases/download/video/SpanSfM.en.srt">SRT ↓</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

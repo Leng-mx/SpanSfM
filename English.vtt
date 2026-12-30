@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00.550 --> 00:05.610
+Here are 185 photos of the same garden.
+
+00:06.200 --> 00:09.370
+In just over two seconds, SpanSfM
+
+00:09.370 --> 00:13.280
+recovers every camera position
+and builds this point cloud.
+
+00:13.970 --> 00:18.590
+Follow the same detail
+across a few of these photos.
+
+00:19.000 --> 00:23.420
+Each match helps locate the cameras
+and the point they see.
+
+00:24.000 --> 00:29.700
+Now, at each grid location,
+the GPU tests 64 possible depths.
+
+00:30.040 --> 00:33.610
+The strongest matches help
+refine the camera poses.
+
+00:34.090 --> 00:38.560
+But we keep the entire depth grid.
+Here’s why.
+
+00:39.000 --> 00:42.150
+With the cameras fixed,
+we can check each candidate
+
+00:42.150 --> 00:44.850
+against up to 24 other views.
+
+00:45.000 --> 00:50.560
+In this garden alone, that adds over
+180,000 points from a single sweep.
+
+00:51.380 --> 00:56.800
+We compared both reconstructions
+with laser scans of five indoor scenes.
+
+00:57.110 --> 00:59.840
+COLMAP scored higher on camera accuracy.
+
+01:00.010 --> 01:03.845
+Our full cloud scored higher
+on geometry at five centimeters.
+
+01:04.300 --> 01:09.850
+Across 55 scenes, SpanSfM registered
+nearly 99 percent of the images,
+
+01:09.850 --> 01:13.300
+averaging 1.85 seconds per scene.
+
+01:14.000 --> 01:17.800
+You can explore the reconstructions
+and code on GitHub.
