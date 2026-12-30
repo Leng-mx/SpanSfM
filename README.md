@@ -24,6 +24,8 @@
 
 **SpanSfM** recovers camera poses and a colored point cloud from overlapping photos and known intrinsics. In each scene above, gold rays connect one 3D point to the cameras that observed it.
 
+https://github.com/user-attachments/assets/2342fbf7-4a40-4590-8d92-b9d40c96ed25
+
 ## Quick start
 
 [Build SpanSfM](docs/guide.md#build) on Linux with an NVIDIA GPU, the CUDA toolkit and PyTorch. No pretrained weights or initial poses are required.
