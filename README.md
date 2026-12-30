@@ -4,7 +4,6 @@
   <strong>GPU Structure from Motion for Calibrated Photographs</strong>
 </p>
 <p align="center">
-  <a href="https://leng-mx.github.io/SpanSfM/">Video</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Results</a> &nbsp;·&nbsp;
